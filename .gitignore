@@ -51,7 +51,6 @@ backend/test_download/
 \ No newline at end of file
 
 # Local RAG audit and maintenance scripts
-audit_db.py
 backend/reset_mongodb.py
 backend/cleanup_test_docs.py
 backend/cleanup_test_docs2.py

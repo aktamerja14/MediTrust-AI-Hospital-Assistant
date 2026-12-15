@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Generated reports and artifacts
+data/evaluation/
+*.json
+!app/ai/evaluation/dataset.jsonl
+
+# Vector store (generated)
+data/vector_store/
+
+# Uploaded documents (runtime)
+data/documents/
+
+# Archives and backups
+archives/
+backup_*/
+
+# Test artifacts
+test_download/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.whl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

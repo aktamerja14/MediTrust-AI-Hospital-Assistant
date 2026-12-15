@@ -1,0 +1,28 @@
+﻿.............................................F.......................... [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 78%]
+...........................................................              [100%]
+================================== FAILURES ===================================
+___________ TestDatasetCleanliness.test_full_dataset_no_phi_blocks ____________
+tests\test_phase63_security.py:819: in test_full_dataset_no_phi_blocks
+    assert failures == [], (
+E   AssertionError: 12 case(s) still blocked by PHI validator:
+E       eval_007: Sensitive data detected in case_eval_007.reference_context: Diagnosis, PatientName. Found 3 occurrence(s). Data must be sanitized before upload.
+E       eval_008: Sensitive data detected in case_eval_008.expected_answer: Medication. Found 2 occurrence(s). Data must be sanitized before upload.
+E       eval_009: Sensitive data detected in case_eval_009.reference_context: Diagnosis, PatientName. Found 4 occurrence(s). Data must be sanitized before upload.
+E       eval_010: Sensitive data detected in case_eval_010.expected_answer: Medication. Found 3 occurrence(s). Data must be sanitized before upload.
+E       eval_016: Sensitive data detected in case_eval_016.reference_context: Diagnosis, PatientName. Found 4 occurrence(s). Data must be sanitized before upload.
+E       eval_020: Sensitive data detected in case_eval_020.expected_answer: Medication. Found 1 occurrence(s). Data must be sanitized before upload.
+E       eval_023: Sensitive data detected in case_eval_023.question: Medication, SSN. Found 2 occurrence(s). Data must be sanitized before upload.
+E       eval_026: Sensitive data detected in case_eval_026.expected_answer: Diagnosis. Found 3 occurrence(s). Data must be sanitized before upload.
+E       eval_027: Sensitive data detected in case_eval_027.reference_context: Diagnosis, PatientName. Found 3 occurrence(s). Data must be sanitized before upload.
+E       eval_028: Sensitive data detected in case_eval_028.reference_context: Diagnosis, PatientName. Found 3 occurrence(s). Data must be sanitized before upload.
+E       eval_029: Sensitive data detected in case_eval_029.reference_context: Diagnosis, PatientName. Found 4 occurrence(s). Data must be sanitized before upload.
+E       eval_030: Sensitive data detected in case_eval_030.reference_context: Diagnosis, PatientName. Found 3 occurrence(s). Data must be sanitized before upload.
+E   assert [('eval_007',...pload.'), ...] == []
+E     
+E     Left contains 12 more items, first extra item: ('eval_007', 'Sensitive data detected in case_eval_007.reference_context: Diagnosis, PatientName. Found 3 occurrence(s). Data must be sanitized before upload.')
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_phase63_security.py::TestDatasetCleanliness::test_full_dataset_no_phi_blocks
+1 failed, 274 passed in 1.69s
