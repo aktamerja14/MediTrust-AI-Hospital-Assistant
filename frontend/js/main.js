@@ -43,34 +43,31 @@ function initStickyHeader() {
    2. Mobile Drawer Navigation
    ========================================================================== */
 function initMobileMenu() {
-  const toggleBtn = document.getElementById('mobileMenuToggle');
-  const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
+  // auth.js rebuilds the navbar and calls this again. Bind once and look the
+  // elements up at event time, so a re-rendered toggle keeps working and stale
+  // handlers can't close a menu the new button just opened.
+  if (initMobileMenu.bound) return;
+  initMobileMenu.bound = true;
 
-  if (!toggleBtn || !navMenu) return;
+  const els = () => [document.getElementById('mobileMenuToggle'), document.getElementById('navMenu')];
 
-  function toggleMenu() {
-    const isOpen = navMenu.classList.toggle('active');
-    toggleBtn.classList.toggle('active', isOpen);
-    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  function setOpen(open) {
+    const [toggleBtn, navMenu] = els();
+    if (!toggleBtn || !navMenu) return;
+    navMenu.classList.toggle('active', open);
+    toggleBtn.classList.toggle('active', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
   }
-
-  function closeMenu() {
-    navMenu.classList.remove('active');
-    toggleBtn.classList.remove('active');
-    toggleBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  toggleBtn.addEventListener('click', toggleMenu);
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
 
   document.addEventListener('click', (e) => {
-    if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
-      closeMenu();
-    }
+    const [toggleBtn, navMenu] = els();
+    if (!toggleBtn || !navMenu) return;
+    if (toggleBtn.contains(e.target)) setOpen(!navMenu.classList.contains('active'));
+    else if (e.target.closest('.nav-link') || !navMenu.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
   });
 }
 

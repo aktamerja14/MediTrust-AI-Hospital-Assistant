@@ -296,10 +296,11 @@ const AdminDashboard = {
   },
 
   showLoading(show) {
-    const loading = document.getElementById('documentsLoading');
+    const loading = document.getElementById('dashboardLoading');
 
     if (loading) {
       loading.classList.toggle('hidden', !show);
+      loading.setAttribute('aria-hidden', String(!show));
     }
   },
 
@@ -1281,25 +1282,37 @@ function updateUserDisplay() {
 // ============================================================================
 
 function initSidebar() {
-  const sidebarToggle = document.getElementById('sidebarToggle');
-  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('adminSidebar');
   const overlay = document.getElementById('sidebarOverlay');
 
-  if (sidebarToggle && sidebar) {
-    sidebarToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('active');
+  if (toggle && sidebar && overlay) {
+    // Below 1024px the sidebar is an off-canvas drawer (CSS keys off aria-hidden).
+    const mq = window.matchMedia('(max-width: 1024px)');
 
-      if (overlay) {
-        overlay.classList.toggle('active');
+    const setOpen = (open) => {
+      if (!mq.matches) {
+        sidebar.removeAttribute('aria-hidden');
+        sidebar.inert = false;
+        overlay.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        return;
       }
-    });
-  }
+      sidebar.setAttribute('aria-hidden', String(!open));
+      sidebar.inert = !open;
+      overlay.setAttribute('aria-hidden', String(!open));
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) sidebar.querySelector('a, button')?.focus();
+    };
 
-  if (overlay && sidebar) {
-    overlay.addEventListener('click', () => {
-      sidebar.classList.remove('active');
-      overlay.classList.remove('active');
+    toggle.addEventListener('click', () => setOpen(sidebar.getAttribute('aria-hidden') !== 'false'));
+    overlay.addEventListener('click', () => setOpen(false));
+    sidebar.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.getAttribute('aria-hidden') === 'false') { setOpen(false); toggle.focus(); }
     });
+    mq.addEventListener('change', () => setOpen(false));
+    setOpen(false);
   }
 
   const currentPage = window.location.pathname.split('/').pop();
@@ -1364,6 +1377,11 @@ function openModal(modalId) {
   modal.setAttribute('aria-hidden', 'false');
 
   document.body.classList.add('modal-open');
+
+  // Move focus into the dialog and remember where to return it
+  modal._opener = document.activeElement;
+  // Deferred: the overlay is still visibility:hidden until its transition starts
+  setTimeout(() => modal.querySelector('input:not([type="hidden"]):not([disabled]), button:not([disabled]), [href]')?.focus(), 60);
 }
 
 function closeModal(modalId) {
@@ -1375,6 +1393,7 @@ function closeModal(modalId) {
   modal.classList.remove('active', 'show');
 
   modal.setAttribute('aria-hidden', 'true');
+  modal._opener?.focus?.();
 
   if (!document.querySelector('.modal-overlay.active, .modal-overlay.show')) {
     document.body.classList.remove('modal-open');

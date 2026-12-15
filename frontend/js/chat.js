@@ -49,54 +49,46 @@ const ChatApp = {
 
     // Bold and italic
     html = html
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+      .replace(/(?<!\*)\*(?!\s|\*)(.+?)\*(?!\*)/g, '<em>$1</em>');
 
-    // Bullet lists - convert - items to <li>
-    html = html.replace(/^\-\s+(.+)$/gm, '<li>$1</li>');
+    // List items: "- x" bullets and "1. x" numbered
+    html = html
+      .replace(/^\-\s+(.+)$/gm, '<li>$1</li>')
+      .replace(/^\d+[.)]\s+(.+)$/gm, '<li data-o>$1</li>');
 
-    // Split by double newlines into blocks FIRST
-    const blocks = html.split(/\n{2,}/);
+    // Group lines into blocks: headings, lists, rules, tables, paragraphs
     const htmlBlocks = [];
-
-    for (const block of blocks) {
-      const trimmed = block.trim();
-      if (!trimmed) continue;
-
-      // Check if block STARTS with a heading followed by list items
-      // Pattern: <h2>...</h2>\n<li>...</li>\n<li>...</li>...
-      const headingListMatch = trimmed.match(/^(<h[2-4]>.*?<\/h[2-4]>)\n((?:<li>.*?<\/li>\n?)+)$/s);
-      if (headingListMatch) {
-        const heading = headingListMatch[1];
-        const listContent = headingListMatch[2];
-        const liMatches = listContent.match(/<li>.*?<\/li>/gs);
-        if (liMatches && liMatches.length > 0) {
-          const listHtml = '<ul>' + liMatches.join('') + '</ul>';
-          htmlBlocks.push(heading + '\n' + listHtml);
-        } else {
-          htmlBlocks.push(trimmed);
-        }
-        continue;
+    for (const block of html.split(/\n{2,}/)) {
+      let para = [], list = [], rows = [];
+      const flushP = () => { if (para.length) { htmlBlocks.push('<p>' + para.join('<br>') + '</p>'); para = []; } };
+      const flushL = () => {
+        if (!list.length) return;
+        const tag = list[0].startsWith('<li data-o>') ? 'ol' : 'ul';
+        htmlBlocks.push(`<${tag}>` + list.map(x => x.replace(' data-o', '')).join('') + `</${tag}>`);
+        list = [];
+      };
+      const flushT = () => {
+        if (!rows.length) return;
+        const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        const body = rows.filter(r => !/^\|?[\s:|-]+\|?$/.test(r));
+        const [head, ...rest] = body;
+        htmlBlocks.push('<div class="table-scroll"><table><thead><tr>' + cells(head).map(c => `<th>${c}</th>`).join('') +
+          '</tr></thead><tbody>' + rest.map(r => '<tr>' + cells(r).map(c => `<td>${c}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table></div>');
+        rows = [];
+      };
+      for (const raw of block.split('\n')) {
+        const l = raw.trim();
+        if (!l) continue;
+        if (l.startsWith('<li')) { flushP(); flushT(); list.push(l); }
+        else if (/^<h[2-4]>/.test(l)) { flushP(); flushL(); flushT(); htmlBlocks.push(l); }
+        else if (/^(-{3,}|\*{3,}|_{3,})$/.test(l)) { flushP(); flushL(); flushT(); htmlBlocks.push('<hr>'); }
+        else if (/^\|.+\|$/.test(l)) { flushP(); flushL(); rows.push(l); }
+        else { flushL(); flushT(); para.push(l); }
       }
-
-      // Check if block contains only list items
-      const lines = trimmed.split('\n');
-      const nonEmptyLines = lines.filter(l => l.trim());
-      const isListBlock = nonEmptyLines.length > 0 && nonEmptyLines.every(l => l.trim().startsWith('<li>'));
-
-      if (isListBlock) {
-        const liMatches = trimmed.match(/<li>.*?<\/li>/gs);
-        if (liMatches && liMatches.length > 0) {
-          trimmed = '<ul>' + liMatches.join('') + '</ul>';
-        }
-        htmlBlocks.push(trimmed);
-      } else if (trimmed.startsWith('<h2>') || trimmed.startsWith('<h3>') || trimmed.startsWith('<h4>') ||
-                 trimmed.startsWith('<ul>') || trimmed.startsWith('<ol>')) {
-        htmlBlocks.push(trimmed);
-      } else {
-        const withBr = trimmed.replace(/\n/g, '<br>');
-        htmlBlocks.push('<p>' + withBr + '</p>');
-      }
+      flushP(); flushL(); flushT();
     }
 
     html = htmlBlocks.join('\n');
@@ -164,6 +156,36 @@ const ChatApp = {
   },
 
   bindEvents() {
+    // Conversation history drawer (tablet and mobile)
+    const sidebar = document.getElementById('chatSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const toggle = document.getElementById('sidebarToggle');
+    if (sidebar && overlay && toggle) {
+      const mq = window.matchMedia('(max-width: 1024px)');
+      const setOpen = (open) => {
+        if (!mq.matches) {
+          sidebar.removeAttribute('aria-hidden');
+          sidebar.inert = false;
+          overlay.setAttribute('aria-hidden', 'true');
+          toggle.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        sidebar.setAttribute('aria-hidden', String(!open));
+        sidebar.inert = !open;
+        overlay.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) sidebar.querySelector('button')?.focus(); else if (document.activeElement === document.body) toggle.focus();
+      };
+      toggle.addEventListener('click', () => setOpen(sidebar.getAttribute('aria-hidden') !== 'false'));
+      overlay.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.getAttribute('aria-hidden') === 'false') { setOpen(false); toggle.focus(); }
+      });
+      sidebar.addEventListener('click', (e) => { if (mq.matches && e.target.closest('.conversation-item')) setOpen(false); });
+      mq.addEventListener('change', () => setOpen(false));
+      setOpen(false);
+    }
+
     // New chat button
     const newChatBtn = document.getElementById('newChatBtn');
     if (newChatBtn) {
@@ -309,6 +331,14 @@ const ChatApp = {
       }
 
       // Feedback buttons (thumbs up/down)
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn && copyBtn.closest('#chatMessages')) {
+        const text = copyBtn.closest('.message').querySelector('.message-bubble').innerText;
+        navigator.clipboard.writeText(text).then(
+          () => this.showToast('Response copied', 'success'),
+          () => this.showToast('Could not copy. Select the text and copy it manually.', 'error'));
+        return;
+      }
       const feedbackBtn = e.target.closest('.feedback-btn');
       if (feedbackBtn && feedbackBtn.closest('#chatMessages')) {
         const messageId = feedbackBtn.dataset.messageId;
@@ -895,12 +925,15 @@ const ChatApp = {
       const negativeActive = savedFeedback === 'negative' ? 'active' : '';
 
       feedbackHTML = `
-        <div class="message-feedback" role="group" aria-label="Message feedback">
+        <div class="message-feedback" role="group" aria-label="Message actions">
+          <button type="button" class="feedback-btn copy-btn" aria-label="Copy response">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </button>
           <button type="button" class="feedback-btn ${positiveActive}" data-feedback="positive" data-message-id="${msg.id}" aria-label="Thumbs up" aria-pressed="${savedFeedback === 'positive'}">
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
           </button>
           <button type="button" class="feedback-btn ${negativeActive}" data-feedback="negative" data-message-id="${msg.id}" aria-label="Thumbs down" aria-pressed="${savedFeedback === 'negative'}">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 012.427 1.877l3.5 7.002A2 2 0 0118.737 15H14"></path></svg>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
           </button>
         </div>
       `;

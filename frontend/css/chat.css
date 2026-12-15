@@ -281,7 +281,8 @@
    ========================================================================== */
 .chat-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh; /* keep the input bar in view; only .chat-messages scrolls */
   padding-top: var(--chat-header-height);
 }
 
@@ -736,6 +737,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   transition: margin-left var(--chat-sidebar-transition);
 }
 
@@ -755,6 +757,8 @@
 /* Welcome State */
 .chat-welcome {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1444,7 +1448,6 @@
   .chat-window {
     margin: 0.75rem;
     border-radius: 0;
-    min-height: calc(100vh - 56px - 140px);
   }
 
   .chat-messages {
@@ -1748,6 +1751,78 @@
   }
 
   .chat-input-hint {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
+}
+
+.welcome-content .welcome-disclaimer { color: #991b1b; text-align: left; }
+
+/* ==========================================================================
+   Chat polish: readable answers, tables, calm disclaimer, single focus ring
+   ========================================================================== */
+.message-assistant .message-bubble { font-size: 0.9375rem; line-height: 1.7; overflow-wrap: anywhere; }
+.message-assistant .message-bubble ol { margin: 0.5rem 0 0.75rem 1.25rem; list-style: decimal; }
+.message-assistant .message-bubble ol li { margin-bottom: 0.25rem; padding-left: 0.25rem; }
+.message-assistant .message-bubble hr { border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0; }
+.message-assistant .message-bubble code { font-family: var(--font-mono); font-size: 0.875em; background: var(--primary-subtle); padding: 0.1em 0.35em; border-radius: var(--radius-sm); }
+.table-scroll { overflow-x: auto; margin: 0.75rem 0; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: #fff; -webkit-overflow-scrolling: touch; }
+.table-scroll table { border-collapse: collapse; width: 100%; min-width: 320px; font-size: 0.875rem; }
+.table-scroll th, .table-scroll td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.table-scroll th { background: var(--primary-subtle); font-weight: 600; color: var(--text-dark); white-space: nowrap; }
+.table-scroll tr:last-child td { border-bottom: 0; }
+
+.message-disclaimer { background: #fff8eb; border: 1px solid #f3d9a4; color: #6b3f06; font-size: 0.8125rem; line-height: 1.55; border-radius: var(--radius-md); }
+.message-disclaimer strong { color: #6b3f06; }
+
+.chat-input-wrapper textarea:focus-visible { box-shadow: none; border-color: transparent; }
+.chat-input-wrapper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18); }
+.feedback-btn { min-width: 36px; min-height: 36px; }
+.feedback-btn.copy-btn:hover { color: var(--primary); }
+
+/* Flex children must be allowed to shrink so wide content scrolls inside its own wrapper */
+.chat-messages { overflow-x: hidden; }
+.message { min-width: 0; }
+.message-content { min-width: 0; max-width: 100%; }
+.message-assistant .message-content { flex: 1 1 auto; }
+.table-scroll table { min-width: 0; }
+.table-scroll td, .table-scroll th { min-width: 4.5rem; }
+@media (max-width: 480px) { .message { max-width: 100%; gap: 0.5rem; } .message-avatar { width: 32px; height: 32px; font-size: 0.75rem; } }
+
+/* Drawer toggle: only needed where the sidebar is off-canvas */
+.sidebar-toggle { display: none; flex-shrink: 0; margin-right: 0.5rem; }
+@media (max-width: 1024px) { .sidebar-toggle { display: inline-flex; width: 40px; height: 40px; } }
+.table-scroll td, .table-scroll th { min-width: 6rem; }
+
+/* Keep layout offset in sync with the header height on phones */
+@media (max-width: 600px) { :root { --chat-header-height: 56px; } }
+
+/* Short viewports (landscape phones, 200%+ browser zoom): give the conversation the space */
+@media (max-height: 520px) {
+  :root { --chat-header-height: 52px; }
+  .chat-header { height: var(--chat-header-height); }
+  .chat-window { margin: 0.5rem; }
+  .chat-input-area { padding: 0.5rem 0.75rem; }
+  .chat-input-hint, .welcome-avatar { display: none; }
+  .welcome-content h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+  .welcome-content > p:not(.welcome-disclaimer) { font-size: 0.875rem; margin-bottom: 0.75rem; }
+  .suggestion-chip { padding: 0.5rem 1rem; }
+}
+
+/* Wide screens: keep the conversation to a readable column, aligned with the composer */
+@media (min-width: 1100px) {
+  .chat-messages { padding-inline: max(1.5rem, calc((100% - 52rem) / 2)); }
+}
+
+/* Centre with auto margins, not justify/align-center: when the content is taller than the
+   window, centred flex children overflow off the top where scrolling cannot reach them. */
+.chat-welcome { align-items: flex-start; justify-content: flex-start; }
+.welcome-content { margin: auto; }
+
+/* Laptop heights (about 640-800px): compact the welcome block so it fits without scrolling */
+@media (max-height: 800px) and (min-height: 521px) {
+  .chat-welcome { padding: 1rem 1.5rem; }
+  .welcome-avatar { width: 64px; height: 64px; margin-bottom: 1rem; }
+  .welcome-avatar svg { width: 32px; height: 32px; }
+  .welcome-content h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .welcome-suggestions { margin-bottom: 1.25rem; gap: 0.5rem; }
 }

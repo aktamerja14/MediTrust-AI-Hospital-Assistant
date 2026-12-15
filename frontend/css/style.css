@@ -1,57 +1,59 @@
 /* ==========================================================================
    MediTrust Hospital Website - Phase 1 Stylesheet
    Architecture: Pure CSS3 (CSS Variables, Flexbox, Grid, Responsive)
-   Palette: Healthcare White, Medical Blue (#0284c7), Teal (#0d9488), Slate
+   Palette: Healthcare White, Deep Teal (#0f766e), Navy (#0f2942), Slate
    Accessibility: Fully responsive, zero horizontal overflow across all viewports
    ========================================================================== */
 
 :root {
   /* Brand Color Palette */
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
-  --primary-dark: #0c4a6e;
-  --primary-light: #e0f2fe;
-  --primary-subtle: #f0f9ff;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-dark: #0b2a3f;
+  --primary-light: #d9f1ee;
+  --primary-subtle: #f0f8f7;
   
-  --secondary: #0d9488;
-  --secondary-hover: #0f766e;
-  --secondary-light: #ccfbf1;
+  --secondary: #0f2942;
+  --secondary-hover: #0b1f33;
+  --secondary-light: #dbe7f3;
   
-  --emergency: #e11d48;
-  --emergency-hover: #be123c;
-  --emergency-light: #ffe4e6;
+  --emergency: #dc2626;
+  --emergency-hover: #b91c1c;
+  --emergency-light: #fee2e2;
   
   --success: #16a34a;
   --success-light: #dcfce7;
-  --warning: #f59e0b;
+  --warning: #d97706;
   --warning-light: #fef3c7;
   
   /* Neutral Palette */
-  --text-dark: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+  --text-dark: #14202b;
+  --text-body: #38475a;
+  --text-muted: #5b6b7e;
+  --text-light: #6b7a8d;
   
-  --bg-page: #f8fafc;
+  --bg-page: #f6f8f9;
   --bg-card: #ffffff;
   --bg-alt: #f1f5f9;
-  --border-color: #e2e8f0;
-  --border-focus: #38bdf8;
+  --border-color: #e3e8ec;
+  --border-focus: #0f766e;
   
   /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   
   /* Shadows & Elevations */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-  --shadow-blue: 0 10px 25px -5px rgba(2, 132, 199, 0.25);
+  --shadow-md: 0 2px 8px -2px rgba(20, 32, 43, 0.07), 0 1px 2px rgba(20, 32, 43, 0.04);
+  --shadow-lg: 0 8px 20px -6px rgba(20, 32, 43, 0.09), 0 2px 4px rgba(20, 32, 43, 0.04);
+  --shadow-xl: 0 16px 32px -10px rgba(20, 32, 43, 0.14), 0 4px 8px rgba(20, 32, 43, 0.04);
+  --shadow-blue: 0 10px 25px -5px rgba(15, 118, 110, 0.25);
   
   /* Border Radius */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-full: 9999px;
   
   /* Transitions */
@@ -209,14 +211,14 @@ button {
 .btn-primary {
   background-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
 }
 
 .btn-primary:hover {
   background-color: var(--primary-hover);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.36);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.36);
 }
 
 .btn-secondary {
@@ -494,7 +496,7 @@ button {
 .hero-section {
   position: relative;
   padding: 4.5rem 0 5rem 0;
-  background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.08) 0%, transparent 60%),
+  background: radial-gradient(circle at top right, rgba(15, 118, 110, 0.08) 0%, transparent 60%),
               radial-gradient(circle at bottom left, rgba(13, 148, 136, 0.05) 0%, transparent 50%),
               #ffffff;
   border-bottom: 1px solid var(--border-color);
@@ -585,8 +587,8 @@ button {
 .hero-visual-card {
   width: 100%;
   max-width: 440px;
-  background: linear-gradient(145deg, #ffffff, #f0f9ff);
-  border: 1px solid rgba(2, 132, 199, 0.2);
+  background: linear-gradient(145deg, #ffffff, #f0f8f7);
+  border: 1px solid rgba(15, 118, 110, 0.2);
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-xl);
@@ -650,7 +652,7 @@ button {
 }
 
 .visual-stat-label {
-  font-size: 0.725rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   font-weight: 500;
 }
@@ -686,13 +688,13 @@ button {
 }
 
 .badge-top-right {
-  top: -12px;
-  right: -8px;
+  top: -30px; /* overlaps only the card's padding, never its content */
+  right: -16px;
 }
 
 .badge-bottom-left {
-  bottom: -15px;
-  left: -8px;
+  bottom: -38px;
+  left: -16px;
   animation-delay: -2s;
 }
 
@@ -718,7 +720,7 @@ button {
 
 .floating-text span {
   display: block;
-  font-size: 0.725rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -997,7 +999,7 @@ button {
   background-color: var(--primary);
   color: #ffffff;
   border-color: var(--primary);
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.3);
 }
 
 .doctors-grid {
@@ -1132,9 +1134,9 @@ button {
 
 .demo-tag {
   display: inline-block;
-  font-size: 0.6875rem;
-  background-color: #f1f5f9;
-  color: #64748b;
+  font-size: 0.75rem;
+  background-color: #eef2f4;
+  color: #4b5b6d;
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
   margin-left: 0.3rem;
@@ -1209,8 +1211,8 @@ button {
 }
 
 .icon-box-telehealth {
-  background-color: #e0f2fe;
-  color: #0284c7;
+  background-color: #d1ece8;
+  color: #0f766e;
 }
 
 .service-card h3 {
@@ -1251,7 +1253,7 @@ button {
    Appointment CTA Section & Form
    ========================================================================== */
 .appointment-section {
-  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #0b2a3f 0%, #115e59 100%);
   color: #ffffff;
   padding: 5.5rem 0;
   position: relative;
@@ -1279,7 +1281,7 @@ button {
 
 .appointment-info p {
   font-size: 1.0625rem;
-  color: #e0f2fe;
+  color: #d1ece8;
   margin-bottom: 2rem;
   line-height: 1.65;
 }
@@ -1390,7 +1392,7 @@ button {
 .form-control:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
 }
 
 .form-control.is-invalid {
@@ -1768,7 +1770,7 @@ button {
 
 /* Appointment Success Modal Pass */
 .booking-pass-card {
-  background: linear-gradient(135deg, #f0f9ff, #ffffff);
+  background: linear-gradient(135deg, #f0f8f7, #ffffff);
   border: 1.5px dashed var(--primary);
   border-radius: var(--radius-md);
   padding: 1.5rem;
@@ -2356,7 +2358,7 @@ button {
 
   .nav-actions .btn-sm {
     padding: 0.3rem 0.45rem;
-    font-size: 0.725rem;
+    font-size: 0.75rem;
   }
 
   .menu-toggle {
@@ -2392,7 +2394,7 @@ button {
 
 .nav-actions .btn-sm {
     padding: 0.25rem 0.4rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -2424,7 +2426,7 @@ button {
 
 .chatbot-toggle:hover {
   transform: scale(1.05);
-  box-shadow: var(--shadow-xl), 0 12px 30px -6px rgba(2, 132, 199, 0.4);
+  box-shadow: var(--shadow-xl), 0 12px 30px -6px rgba(15, 118, 110, 0.4);
 }
 
 .chatbot-toggle:focus-visible {
@@ -2563,7 +2565,6 @@ button {
   .chatbot-widget {
     bottom: 5.5rem; /* Above mobile nav if present */
   }
-}
 
   .menu-toggle {
     width: 30px;
@@ -2591,3 +2592,81 @@ button {
     padding: 1.5rem 1rem;
   }
 }
+
+/* ==========================================================================
+   Design refresh: typography, glass header, focus, motion
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); letter-spacing: -0.02em; line-height: 1.25; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25); border-color: var(--primary); }
+input, select, textarea { box-shadow: inset 0 1px 2px rgba(20, 32, 43, 0.04); }
+.site-header, header.header, .navbar { background-color: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); }
+button, .btn { transition: background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast); }
+button:active:not(:disabled), .btn:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+svg { flex-shrink: 0; }
+.btn-icon { padding: 0; }
+.welcome-disclaimer { color: #991b1b; }
+.welcome-disclaimer svg { color: var(--emergency); }
+
+/* Small screens: keep the navbar inside the viewport when signed in */
+@media (max-width: 480px) {
+  .user-menu-trigger .user-name, .user-menu-trigger .chevron { display: none; }
+  .user-menu-trigger { padding: 0.25rem; }
+  .brand-logo { font-size: clamp(1.1rem, 5.5vw, 1.35rem); gap: 0.4rem; min-width: 0; }
+  .navbar { gap: 0.5rem; }
+}
+.menu-toggle { min-width: 40px; min-height: 40px; }
+
+/* Standalone links: at least 32px tall hit area (WCAG 2.5.8 asks 24px) */
+.footer-links-list a, .forgot-password-link, .back-to-site { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Mobile menu: never taller than the space below the header; scroll inside it on short screens */
+@media (max-width: 860px) {
+  .nav-menu {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 430px) {
+  .nav-menu { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+}
+
+/* Overlays must stay inside the viewport on narrow and short screens */
+@media (max-width: 480px) {
+  body .user-dropdown {
+    position: fixed;
+    top: 4rem;
+    right: 0.75rem;
+    left: auto;
+    min-width: 0;
+    width: min(18.5rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 4.75rem);
+    max-height: calc(100dvh - 4.75rem);
+    overflow-y: auto;
+  }
+}
+.chatbot-popup {
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+}
+/* On phones the widget sits 5.5rem up, so leave room for it plus the toggle */
+@media (max-width: 768px) {
+  .chatbot-popup { max-height: calc(100vh - 11rem); max-height: calc(100dvh - 11rem); }
+}
+
+/* Dialogs: never taller than the viewport; scroll inside so every button stays reachable */
+.modal-box {
+  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Doctor photos: fill and clip to the round frame (square images used to spill out of it) */
+.doctor-avatar-circle { overflow: hidden; flex-shrink: 0; }
+.doctor-avatar-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }

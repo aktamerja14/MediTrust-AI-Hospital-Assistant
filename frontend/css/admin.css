@@ -850,12 +850,12 @@
   color: #ffffff;
 }
 
-.stat-icon-primary { background: linear-gradient(135deg, var(--primary), #0369a1); }
+.stat-icon-primary { background: linear-gradient(135deg, var(--primary), #115e59); }
 .stat-icon-secondary { background: linear-gradient(135deg, var(--secondary), #0f766e); }
 .stat-icon-warning { background: linear-gradient(135deg, var(--warning), #d97706); }
 .stat-icon-success { background: linear-gradient(135deg, var(--success), #15803d); }
 .stat-icon-muted { background: linear-gradient(135deg, var(--text-muted), #475569); }
-.stat-icon-info { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+.stat-icon-info { background: linear-gradient(135deg, #14b8a6, #0f766e); }
 
 .stat-content {
   display: flex;
@@ -894,7 +894,7 @@
 
 .quick-actions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -929,7 +929,7 @@
   color: #ffffff;
 }
 
-.quick-action-primary { background: linear-gradient(135deg, var(--primary), #0369a1); }
+.quick-action-primary { background: linear-gradient(135deg, var(--primary), #115e59); }
 .quick-action-secondary { background: linear-gradient(135deg, var(--secondary), #0f766e); }
 .quick-action-success { background: linear-gradient(135deg, var(--success), #15803d); }
 .quick-action-warning { background: linear-gradient(135deg, var(--warning), #d97706); }
@@ -1156,11 +1156,11 @@
 .doc-name .id {
   font-size: 0.75rem;
   color: var(--text-light);
-  font-family: monospace;
+  font-family: var(--font-mono);
 }
 
 .file-size {
-  font-family: monospace;
+  font-family: var(--font-mono);
   color: var(--text-body);
 }
 
@@ -1205,8 +1205,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
+  min-width: 36px;
   height: 36px;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
   border-radius: var(--radius-md);
   color: var(--text-muted);
   background: var(--bg-alt);
@@ -1692,7 +1696,7 @@
   }
 
   .quick-actions-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .admin-table th,
@@ -1837,3 +1841,31 @@
     max-width: 150px;
   }
 }
+/* Quick actions: let long labels wrap on narrow screens instead of widening the page */
+@media (max-width: 480px) {
+  .quick-action-content h3, .quick-action-content p { white-space: normal; }
+}
+.view-all-link { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Small screens: icon-only "Back to Website", and two stat cards per row */
+@media (max-width: 480px) {
+  .admin-header .back-to-site span { display: none; }
+  .admin-header .back-to-site { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .dashboard-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .stat-card { padding: 0.875rem 0.5rem; }
+}
+
+/* Documents table becomes a list of cards on phones so Status and Actions stay reachable */
+@media (max-width: 600px) {
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; min-width: 0; }
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .admin-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.75rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--border-color); }
+  .admin-table tbody tr:last-child { border-bottom: 0; }
+  .admin-table td { padding: 0; border: 0; width: auto; }
+  .admin-table td:nth-child(1) { grid-column: 1 / -1; }
+  .admin-table td:nth-child(5) { justify-self: end; }
+  .admin-table .doc-name .name { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Keep the close button clear of the dialog title */
+.modal-box [id$="ModalTitle"] { padding-right: 2.5rem; }
