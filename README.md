@@ -20,9 +20,9 @@ MediTrust/
 │   │   │   ├── evaluation/    LangSmith datasets, evaluators, judges
 │   │   │   └── tracing/       tracing config
 │   │   └── cli/               admin + evaluation CLIs
-│   ├── scripts/               one-off maintenance scripts (run from backend/: python -m scripts.audit_db)
+│   ├── scripts/               maintenance scripts (run from backend/: python -m scripts.audit_db, scripts.link_doctor_photos)
 │   ├── tests/                 pytest suite
-│   ├── doctor_photos/         static doctor images (served at /doctor_photos)
+│   ├── doctor_photos/         doctor photos (jpg), served at /doctor_photos
 │   ├── data/                  runtime data: uploads, vector store, eval reports (git-ignored)
 │   ├── requirements.txt, .env.example
 ├── frontend/
@@ -33,3 +33,34 @@ MediTrust/
 ├── docs/                      reports (audit, LangSmith verification) and docs/logs/ old test outputs
 └── README.md
 ```
+
+## Run locally
+
+```bash
+# backend (from backend/)
+pip install -r requirements.txt        # copy .env.example to .env first
+uvicorn app.main:app --reload          # API at http://127.0.0.1:8000/api/v1
+
+# frontend (from frontend/), any static server works
+python -m http.server 5500             # open http://localhost:5500
+```
+
+The frontend talks to `http://127.0.0.1:8000/api/v1` (`API_BASE` in `frontend/js/auth.js`).
+
+## Frontend
+
+- Teal/navy theme with design tokens in `frontend/css/style.css`; fonts are Inter, Plus Jakarta Sans and JetBrains Mono (Google Fonts).
+- Responsive down to 320px wide and short landscape screens: the chat history and the admin sidebar become drawers at 1024px or narrower, the mobile nav menu scrolls on short screens, the admin documents table becomes cards on phones, and chat messages stay in a readable column on large monitors.
+- Chat renders Markdown (lists, tables, code), has copy and feedback buttons, and keeps the composer visible on every size.
+- There is no build step, linter or type check for the frontend. Check JS syntax with `node --check frontend/js/*.js`.
+
+## Doctor photos
+
+Put photos in `backend/doctor_photos/` named after the doctor (`dr_deven.jpg`, `dr_mahesh.jpg`, ...; jpg, png or webp, ideally square), then from `backend/`:
+
+```bash
+python -m scripts.link_doctor_photos           # preview
+python -m scripts.link_doctor_photos --apply   # save the paths to the database
+```
+
+The seed endpoint in `backend/app/api/routes/doctors/routes.py` uses these same file names, so re-seeding keeps the photos.
