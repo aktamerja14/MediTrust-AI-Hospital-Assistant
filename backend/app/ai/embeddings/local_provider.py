@@ -5,9 +5,8 @@ Models: sentence-transformers/all-MiniLM-L6-v2 (384 dims, fast)
         sentence-transformers/all-mpnet-base-v2 (768 dims, better quality)
 """
 import logging
-from typing import List, Optional
-
-import numpy as np
+import threading
+from typing import List
 
 from app.ai.embeddings.base import (
     BaseEmbeddingProvider,
@@ -17,7 +16,9 @@ from app.ai.embeddings.base import (
 
 logger = logging.getLogger("meditrust.ai.embeddings.local")
 
-# Model dimensions mapping (for validation without loading)
+_MODEL_LOCK = threading.Lock()
+_MODEL_CACHE = {}
+
 MODEL_DIMENSIONS = {
     "sentence-transformers/all-MiniLM-L6-v2": 384,
     "sentence-transformers/all-mpnet-base-v2": 768,
@@ -33,8 +34,8 @@ class LocalEmbeddingProvider(BaseEmbeddingProvider):
     def __init__(
         self,
         model: str = "sentence-transformers/all-MiniLM-L6-v2",
-        api_key: str = "",  # Not used for local
-        timeout: int = 60,  # Not used for local
+        api_key: str = "",
+        timeout: int = 60,
         device: str = "cpu",
     ):
         self.device = device
@@ -45,7 +46,7 @@ class LocalEmbeddingProvider(BaseEmbeddingProvider):
         if self.model not in MODEL_DIMENSIONS:
             logger.warning(
                 "Unknown model '%s', dimension will be determined at runtime",
-                self.model
+                self.model,
             )
 
     @property
@@ -56,32 +57,35 @@ class LocalEmbeddingProvider(BaseEmbeddingProvider):
     def dimension(self) -> int:
         if self._dimension is not None:
             return self._dimension
-        # Return known dimension or default
         return MODEL_DIMENSIONS.get(self.model, 384)
 
     def _load_model(self):
-        """Lazy load the sentence-transformers model."""
+        """Thread-safe lazy load with process-wide model cache."""
         if self._model is None:
-            try:
-                from sentence_transformers import SentenceTransformer
-                logger.info("Loading embedding model: %s on %s", self.model, self.device)
-                self._model = SentenceTransformer(self.model, device=self.device)
-                # Update dimension from actual model
-                self._dimension = self._model.get_sentence_embedding_dimension()
-                logger.info("Embedding model loaded, dimension: %d", self._dimension)
-            except ImportError as e:
-                raise EmbeddingProviderError(
-                    "sentence-transformers not installed. Run: pip install sentence-transformers",
-                    self.provider_name,
-                    e,
-                )
-            except Exception as e:
-                logger.exception("Failed to load embedding model: %s", e)
-                raise EmbeddingModelNotFoundError(
-                    f"Could not load model '{self.model}'",
-                    self.provider_name,
-                    e,
-                )
+            with _MODEL_LOCK:
+                if self._model is None:
+                    try:
+                        from sentence_transformers import SentenceTransformer
+                        cache_key = (self.model, self.device)
+                        if cache_key not in _MODEL_CACHE:
+                            logger.info("Loading embedding model: %s on %s", self.model, self.device)
+                            _MODEL_CACHE[cache_key] = SentenceTransformer(self.model, device=self.device)
+                        self._model = _MODEL_CACHE[cache_key]
+                        self._dimension = self._model.get_sentence_embedding_dimension()
+                        logger.info("Embedding model loaded, dimension: %d", self._dimension)
+                    except ImportError as e:
+                        raise EmbeddingProviderError(
+                            "sentence-transformers not installed. Run: pip install sentence-transformers",
+                            self.provider_name,
+                            e,
+                        )
+                    except Exception as e:
+                        logger.exception("Failed to load embedding model: %s", e)
+                        raise EmbeddingModelNotFoundError(
+                            f"Could not load model '{self.model}'",
+                            self.provider_name,
+                            e,
+                        )
 
     def embed_texts(self, texts: List[str]) -> List[List[float]]:
         """Generate embeddings for a list of texts using local model."""
@@ -91,7 +95,6 @@ class LocalEmbeddingProvider(BaseEmbeddingProvider):
         self._load_model()
 
         try:
-            # sentence-transformers returns numpy array
             embeddings = self._model.encode(
                 texts,
                 convert_to_numpy=True,

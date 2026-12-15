@@ -6,6 +6,8 @@ Models: llama-3.1-8b-instant, llama-3.1-70b-versatile, mixtral-8x7b-32768
 Base URL: https://api.groq.com/openai/v1
 """
 import logging
+import re
+import time
 from typing import List, Optional
 
 from openai import OpenAI
@@ -83,12 +85,22 @@ class GroqProvider(BaseLLMProvider):
         formatted_messages = self._prepare_messages(messages, system_prompt)
 
         try:
-            response = self._client.chat.completions.create(
-                model=self.model,
-                messages=formatted_messages,
-                temperature=temp,
-                max_tokens=max_toks,
-            )
+            for _attempt in range(6):
+                try:
+                    response = self._client.chat.completions.create(
+                        model=self.model,
+                        messages=formatted_messages,
+                        temperature=temp,
+                        max_tokens=max_toks,
+                    )
+                    break
+                except OpenAIRateLimitError as _rate_err:
+                    if _attempt >= 5:
+                        raise
+                    _m = re.search(r"try again in ([0-9.]+)s", str(_rate_err))
+                    _wait = (float(_m.group(1)) + 1.5) if _m else (6.0 * (_attempt + 1))
+                    logger.warning("Groq 429 rate limit hit, sleeping %.1fs before retry %d/5...", _wait, _attempt + 1)
+                    time.sleep(_wait)
 
             choice = response.choices[0]
             content = choice.message.content or ""

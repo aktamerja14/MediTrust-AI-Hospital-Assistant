@@ -991,24 +991,17 @@ class TestResponseFormat:
 
         system_prompt, _ = build_rag_prompt("What is hypertension?", [result])
 
-        # Check prompt explicitly forbids these specific headings
-        explicitly_forbidden = [
-            "Direct Answer",
-            "Explanation",
-            "Common Symptoms",
-            "When to Consult a Doctor",
-            "Recommended Doctor",
-        ]
-
-        for heading in explicitly_forbidden:
-            assert heading in system_prompt, (
+        # Check the forbidding rule itself, not just that the words appear somewhere
+        rule = system_prompt.split("No headings like", 1)[1].split("Start naturally", 1)[0]
+        for heading in ["Direct Answer", "AI Response", "Answer", "Explanation", "Recommended Doctor"]:
+            assert f'"{heading}"' in rule, (
                 f"Prompt should mention '{heading}' as forbidden heading"
             )
 
-        # Check prompt says NOT to use headings and covers similar labels
-        assert "Do NOT use headings" in system_prompt
-        assert "do not use headings" in system_prompt.lower()
-        assert "or similar structured labels" in system_prompt.lower()
+        # Medical answers keep the structured ## format
+        assert "use ## level headings" in system_prompt
+        assert "## Common Symptoms" in system_prompt
+        assert "## When to Consult a Doctor" in system_prompt
 
 
 if __name__ == "__main__":

@@ -794,7 +794,7 @@ def cmd_run_baseline(args: argparse.Namespace) -> int:
         dataset_name=dataset_name,
         include_programmatic=True,
         include_llm_judges=True,
-        max_concurrent=getattr(args, "max_concurrent", 3),
+        max_concurrent=getattr(args, "max_concurrent", 1),
         max_examples=getattr(args, "max_examples", None),
         experiment_prefix="baseline",
         description=(

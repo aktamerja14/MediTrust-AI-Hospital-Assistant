@@ -7,6 +7,16 @@ from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 import uuid
 
+from langsmith.utils import get_env_var
+
+
+@pytest.fixture
+def fresh_langsmith_env():
+    """The SDK caches env var reads, so monkeypatch.setenv alone can be ignored."""
+    get_env_var.cache_clear()
+    yield
+    get_env_var.cache_clear()
+
 
 # =============================================================================
 # Local Mock LangSmith SDK for Deterministic Testing
@@ -179,6 +189,7 @@ def create_local_traceable(name: str, run_type: str,
 # Tests for Tracing Disabled
 # =============================================================================
 
+@pytest.mark.usefixtures("fresh_langsmith_env")
 class TestTracingDisabled:
     """Tests that tracing being disabled doesn't break functionality."""
 
@@ -1297,6 +1308,7 @@ class TestTraceIdCorrectnessReal:
     """Tests for trace ID behavior with real LangSmith SDK (no local tracer)."""
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("fresh_langsmith_env")
     async def test_trace_ids_none_when_tracing_disabled(self, monkeypatch):
         """Verify trace IDs are None when LangSmith tracing is disabled via env vars.
         

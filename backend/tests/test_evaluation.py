@@ -3555,7 +3555,7 @@ class TestLLMJudgeRunner:
         runner = LLMJudgeRunner(provider=mock_provider)
         assert runner.evaluator_names == LLM_DEFAULT_EVALUATORS
         assert runner.provider == mock_provider
-        assert runner.max_concurrent == 3
+        assert runner.max_concurrent == 1
 
     @pytest.mark.asyncio
     async def test_runner_custom_evaluators(self):
@@ -3980,7 +3980,7 @@ class TestLangSmithExperimentRunner:
 
         assert runner.config.experiment_name == "test-exp"
         assert runner.config.dataset_name == "test-dataset"
-        assert runner.config.max_concurrent == 3  # default
+        assert runner.config.max_concurrent == 1  # default
 
     def test_runner_custom_evaluators(self):
         """Test runner with custom evaluators."""
@@ -4158,7 +4158,7 @@ class TestNativeExperimentConfig:
         assert config.evaluator_names is None
         assert config.include_programmatic is True
         assert config.include_llm_judges is True
-        assert config.max_concurrent == 3
+        assert config.max_concurrent == 1
         assert config.max_examples is None
         assert config.metadata is None
         assert config.experiment_prefix is None

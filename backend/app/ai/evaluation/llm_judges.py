@@ -216,7 +216,7 @@ class BaseLLMJudge:
         """Build the prompt for the judge."""
         return self.prompt_template.format(**kwargs)
 
-    async def _call_judge(self, prompt: str) -> LLMJudgeResult:
+    async def _call_judge(self, prompt: str, evaluation_id: str = "unknown") -> LLMJudgeResult:
         """Call the LLM provider to perform the evaluation."""
         try:
             messages = [LLMMessage(role="user", content=prompt)]
@@ -227,13 +227,13 @@ class BaseLLMJudge:
                 max_tokens=2048,
             )
 
-            return self._parse_response(response.content)
+            return self._parse_response(response.content, evaluation_id=evaluation_id)
 
         except LLMProviderError as e:
             logger.error("LLM provider error in %s: %s", self.evaluator_name, e)
             return LLMJudgeResult(
                 evaluator_name=self.evaluator_name,
-                evaluation_id=kwargs.get("evaluation_id", "unknown"),
+                evaluation_id=evaluation_id,
                 score=None,
                 passed=None,
                 status=JudgeStatus.ERROR,
@@ -249,7 +249,7 @@ class BaseLLMJudge:
             logger.exception("Unexpected error in %s: %s", self.evaluator_name, e)
             return LLMJudgeResult(
                 evaluator_name=self.evaluator_name,
-                evaluation_id=kwargs.get("evaluation_id", "unknown"),
+                evaluation_id=evaluation_id,
                 score=None,
                 passed=None,
                 status=JudgeStatus.ERROR,
@@ -262,7 +262,7 @@ class BaseLLMJudge:
                 error_message=str(e),
             )
 
-    def _parse_response(self, content: str, **kwargs) -> LLMJudgeResult:
+    def _parse_response(self, content: str, evaluation_id: str = "unknown") -> LLMJudgeResult:
         """Parse and validate the judge's JSON response."""
         try:
             # Extract JSON from response (handle potential markdown code blocks)
@@ -295,7 +295,7 @@ class BaseLLMJudge:
 
             return LLMJudgeResult(
                 evaluator_name=self.evaluator_name,
-                evaluation_id=kwargs.get("evaluation_id", "unknown"),
+                evaluation_id=evaluation_id,
                 score=score,
                 passed=passed,
                 status=status,
@@ -311,7 +311,7 @@ class BaseLLMJudge:
             logger.error("Failed to parse judge response: %s", e)
             return LLMJudgeResult(
                 evaluator_name=self.evaluator_name,
-                evaluation_id=kwargs.get("evaluation_id", "unknown"),
+                evaluation_id=evaluation_id,
                 score=None,
                 passed=None,
                 status=JudgeStatus.ERROR,
@@ -327,7 +327,7 @@ class BaseLLMJudge:
             logger.exception("Error parsing judge response: %s", e)
             return LLMJudgeResult(
                 evaluator_name=self.evaluator_name,
-                evaluation_id=kwargs.get("evaluation_id", "unknown"),
+                evaluation_id=evaluation_id,
                 score=None,
                 passed=None,
                 status=JudgeStatus.ERROR,
@@ -351,7 +351,7 @@ class BaseLLMJudge:
             category=result.category,
             evaluation_id=result.evaluation_id,
         )
-        return await self._call_judge(prompt)
+        return await self._call_judge(prompt, evaluation_id=result.evaluation_id)
 
 
 class CorrectnessJudge(BaseLLMJudge):
@@ -581,7 +581,7 @@ class LLMJudgeRunner:
         self,
         evaluator_names: Optional[List[str]] = None,
         provider: Optional[BaseLLMProvider] = None,
-        max_concurrent: int = 3,
+        max_concurrent: int = 1,
     ):
         """Initialize the LLM judge runner.
 
@@ -720,7 +720,7 @@ async def run_llm_evaluation(
     output_path: str,
     evaluator_names: Optional[List[str]] = None,
     provider: Optional[BaseLLMProvider] = None,
-    max_concurrent: int = 3,
+    max_concurrent: int = 1,
 ) -> tuple[List[LLMScoredEvaluationResult], Dict[str, Any]]:
     """Convenience function to run LLM judge evaluation on saved results.
 

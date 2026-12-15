@@ -70,7 +70,7 @@ class ExperimentConfig:
     evaluator_names: Optional[List[str]] = None
     include_programmatic: bool = True
     include_llm_judges: bool = True
-    max_concurrent: int = 3
+    max_concurrent: int = 1
     max_examples: Optional[int] = None
     metadata: Optional[Dict[str, Any]] = None
     project: Optional[str] = None  # Phase 6.3: LangSmith project name

@@ -38,7 +38,7 @@ def build_rag_prompt(
         "You MUST structure your response using Markdown. Use the following format for medical questions:\n\n"
         "## Response Structure for Medical Questions:\n"
         "1. **Natural Introduction** (1-3 sentences): Directly answer the user's question. No headings like "
-        "\"Direct Answer\", \"AI Response\", \"Answer\", or \"Explanation\". Start naturally.\n"
+        "\"Direct Answer\", \"AI Response\", \"Answer\", \"Explanation\", or \"Recommended Doctor\". Start naturally.\n"
         "2. **Relevant Information Sections** (use ## level headings): Include ONLY sections relevant to the question "
         "and supported by context. Possible sections:\n"
         "   - ## What is it?\n"
