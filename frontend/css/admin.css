@@ -8,6 +8,7 @@
    CSS Custom Properties - Admin Extensions
    ========================================================================== */
 :root {
+  --font-heading: var(--font-sans); /* app screen: sans headings */
   /* Admin Layout */
   --admin-header-height: 64px;
   --admin-sidebar-width: 260px;
@@ -100,8 +101,9 @@
 }
 
 .brand-text-large h1 {
+  color: #fff;
   font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   margin-bottom: 0.5rem;
   letter-spacing: -0.02em;
@@ -850,12 +852,12 @@
   color: #ffffff;
 }
 
-.stat-icon-primary { background: linear-gradient(135deg, var(--primary), #115e59); }
-.stat-icon-secondary { background: linear-gradient(135deg, var(--secondary), #0f766e); }
+.stat-icon-primary { background: linear-gradient(135deg, var(--primary), #144db0); }
+.stat-icon-secondary { background: linear-gradient(135deg, var(--secondary), #1a5fd0); }
 .stat-icon-warning { background: linear-gradient(135deg, var(--warning), #d97706); }
 .stat-icon-success { background: linear-gradient(135deg, var(--success), #15803d); }
 .stat-icon-muted { background: linear-gradient(135deg, var(--text-muted), #475569); }
-.stat-icon-info { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.stat-icon-info { background: linear-gradient(135deg, #14b8a6, #1a5fd0); }
 
 .stat-content {
   display: flex;
@@ -929,8 +931,8 @@
   color: #ffffff;
 }
 
-.quick-action-primary { background: linear-gradient(135deg, var(--primary), #115e59); }
-.quick-action-secondary { background: linear-gradient(135deg, var(--secondary), #0f766e); }
+.quick-action-primary { background: linear-gradient(135deg, var(--primary), #144db0); }
+.quick-action-secondary { background: linear-gradient(135deg, var(--secondary), #1a5fd0); }
 .quick-action-success { background: linear-gradient(135deg, var(--success), #15803d); }
 .quick-action-warning { background: linear-gradient(135deg, var(--warning), #d97706); }
 
@@ -1869,3 +1871,5 @@
 
 /* Keep the close button clear of the dialog title */
 .modal-box [id$="ModalTitle"] { padding-right: 2.5rem; }
+
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
