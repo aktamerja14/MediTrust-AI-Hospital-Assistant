@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vendor libs check</title></head>
+<body style="margin:0">
+  <i data-lucide="stethoscope" id="icon"></i>
+  <div id="box" style="width:50px;height:50px;background:teal;margin-top:100vh">box</div>
+  <div style="height:150vh"></div>
+  <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+  <script src="../node_modules/lenis/dist/lenis.min.js"></script>
+  <script src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="../js/vendor-init.js"></script>
+  <script>gsap.from('#box', { opacity: 0, y: 40, scrollTrigger: '#box' });</script>
+</body></html>

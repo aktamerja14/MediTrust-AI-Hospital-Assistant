@@ -63,3 +63,6 @@ backend/sync_mongodb.py
 
 # Local FAISS backup files
 backend/backup_phase1_20261115_204311/
+
+# Frontend dependencies
+frontend/node_modules/
