@@ -98,6 +98,13 @@ async def get_current_user(
     Raises:
         HTTPException: If user not found or inactive.
     """
+    if await auth_service.is_token_revoked(token_payload.jti):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session has ended. Please sign in again.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
     user = await auth_service.get_user_by_id(token_payload.sub)
     if not user:
         raise HTTPException(

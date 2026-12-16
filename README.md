@@ -27,7 +27,9 @@ MediTrust/
 │   ├── requirements.txt, .env.example
 ├── frontend/
 │   ├── *.html                 pages (index, login, signup, chat, admin-*)
-│   ├── css/ js/               styles and scripts
+│   ├── css/ js/               style.css (shared), home.css (homepage), page styles; main.js, home.js (GSAP/Lenis), auth.js, profile.js (profile dialog), chat.js, admin.js
+│   ├── vendor/ img/           gsap, ScrollTrigger, SplitText, lenis (committed); icons.svg sprite, favicon
+│   ├── scripts/               build-assets.mjs (refreshes vendor/ and icons.svg: npm run assets)
 │   └── dev/                   markdown rendering test page
 ├── data/seed/                 sample doctor + diabetes datasets
 ├── docs/                      reports (audit, LangSmith verification) and docs/logs/ old test outputs
@@ -47,10 +49,14 @@ python -m http.server 5500             # open http://localhost:5500
 
 The frontend talks to `http://127.0.0.1:8000/api/v1` (`API_BASE` in `frontend/js/auth.js`).
 
+Auth endpoints: `POST /auth/signup`, `POST /auth/login`, `GET`/`PATCH /auth/me` (own profile; only `full_name` is editable) and `POST /auth/logout` (revokes the token's `jti` until it expires). Access is always enforced by the backend; the browser's stored user is only a cache. Auth tests: `cd backend && python -m pytest tests/test_auth.py`.
+
 ## Frontend
 
-- Teal/navy theme with design tokens in `frontend/css/style.css`; fonts are Inter, Plus Jakarta Sans and JetBrains Mono (Google Fonts).
-- Responsive down to 320px wide and short landscape screens: the chat history and the admin sidebar become drawers at 1024px or narrower, the mobile nav menu scrolls on short screens, the admin documents table becomes cards on phones, and chat messages stay in a readable column on large monitors.
+- Navy and medical-blue theme. Tokens live in `frontend/css/style.css`, homepage sections in `frontend/css/home.css`; fonts are Newsreader and Instrument Sans (Google Fonts). Design notes are in `DESIGN.md`.
+- Homepage motion uses GSAP, ScrollTrigger, SplitText and Lenis from `frontend/vendor/` (see `js/home.js`). It is switched off with `prefers-reduced-motion`. Icons are a Lucide sprite, `img/icons.svg`.
+- To update the libraries or icons: `cd frontend && npm install && npm run assets`.
+- Responsive down to 320px wide: the chat history and admin sidebar become drawers at 1024px or narrower, the mobile nav scrolls on short screens, the admin documents table becomes cards on phones.
 - Chat renders Markdown (lists, tables, code), has copy and feedback buttons, and keeps the composer visible on every size.
 - There is no build step, linter or type check for the frontend. Check JS syntax with `node --check frontend/js/*.js`.
 

@@ -1,62 +1,37 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MediTrust Hospital - Modern, compassionate healthcare with 24/7 emergency services, leading medical specialists, and advanced diagnostic facilities.">
-  <title>MediTrust | Compassionate Care & Advanced Medicine</title>
+  <title>MediTrust Hospital | Compassionate Care & Advanced Medicine</title>
+  <meta name="description" content="MediTrust Hospital: 24/7 emergency care, specialist doctors, advanced diagnostics and easy online appointment booking.">
+  <meta name="theme-color" content="#0a1f3d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MediTrust Hospital | Compassionate Care & Advanced Medicine">
+  <meta property="og:description" content="24/7 emergency care, specialist doctors, advanced diagnostics and easy online appointment booking.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>
+    // Hide animated content only when motion is allowed and the script can actually run it.
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==========================================================================
-       Top Emergency & Contact Bar
-       ========================================================================== -->
-  <div class="top-bar">
-    <div class="container top-bar-content">
-      <div class="top-bar-left">
-        <div class="top-bar-item">
-          <!-- Location Pin SVG -->
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-          <span>742 Health Boulevard, Metro City (Sample Address)</span>
-        </div>
-        <div class="top-bar-item">
-          <!-- Clock SVG -->
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          <span>OPD Hours: Mon - Sat 8:00 AM - 8:00 PM</span>
-        </div>
-      </div>
-      <div class="top-bar-right">
-        <div class="top-bar-emergency">
-          <!-- Phone Call SVG -->
-          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-          <span>24/7 Trauma Hotline: <strong>+1 (800) 555-0199</strong> (Demo)</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       1. Navbar
-       ========================================================================== -->
   <header class="site-header">
     <div class="container navbar">
-      <!-- Logo: MediTrust -->
-      <a href="#home" class="brand-logo" aria-label="MediTrust Hospital Home">
-        <div class="brand-icon">
-          <!-- Medical Cross Emblem SVG -->
-          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
-          </svg>
-        </div>
-        <div class="brand-text">Medi<span>Trust</span></div>
+      <a href="#home" class="brand-logo" aria-label="MediTrust Hospital, home">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"/></svg></span>
+        <span class="brand-text">Medi<span>Trust</span></span>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#departments" class="nav-link">Departments</a>
@@ -65,364 +40,148 @@
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-<!-- Auth Actions & Mobile Hamburger -->
       <div class="nav-actions">
         <button type="button" class="btn btn-outline btn-sm btn-open-login" aria-label="Open Login Modal">Login</button>
         <button type="button" class="btn btn-primary btn-sm btn-open-signup" aria-label="Open Sign Up Modal">Sign Up</button>
-        <button type="button" class="menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ==========================================================================
-         2. Hero Section
-         ========================================================================== -->
-    <section class="hero-section" id="home">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Hero Text Content -->
-          <div class="hero-content">
-            <div class="hero-tag">
-              <span class="badge badge-primary">
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                NABH & JCI Accredited Hospital
-              </span>
-            </div>
-            <h1 class="hero-headline">
-              Excellence in <span class="text-gradient">Compassionate</span> Healthcare & Medicine
-            </h1>
-            <p class="hero-subtitle">
-              MediTrust brings together world-renowned medical specialists, precision diagnostic technology, and rapid 24/7 emergency response to serve you and your loved ones with unyielding dedication.
-            </p>
-            <div class="hero-actions">
-              <a href="#appointment" class="btn btn-primary btn-lg">
-                <!-- Calendar SVG -->
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                Book Appointment
-              </a>
-              <a href="#services" class="btn btn-outline btn-lg">
-                Explore Clinical Services
-              </a>
-            </div>
-
-            <!-- Trust Highlights -->
-            <div class="hero-highlights">
-              <div class="highlight-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>24/7 Rapid Emergency</span>
-              </div>
-              <div class="highlight-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>50+ Board Certified Doctors</span>
-              </div>
-              <div class="highlight-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Paperless Digital Records</span>
-              </div>
-            </div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <svg class="hero-rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+        <circle cx="400" cy="400" r="150"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="350"/>
+      </svg>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">Compassionate care, backed by precision medicine.</h1>
+          <p class="hero-lead">MediTrust brings together medical specialists, precision diagnostic technology and 24/7 emergency response to care for you and your loved ones.</p>
+          <div class="hero-actions">
+            <a href="#appointment" class="btn btn-light btn-lg"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#calendar-check"/></svg> Book an appointment</a>
+            <a href="#services" class="btn btn-ghost btn-lg">Explore services</a>
           </div>
+          <ul class="hero-points">
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#check"/></svg> 24/7 rapid emergency</li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#check"/></svg> 50+ doctors across six departments</li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#check"/></svg> Paperless digital records</li>
+          </ul>
+        </div>
 
-          <!-- Hero Hospital Visual Presentation -->
-          <div class="hero-visual">
-            <div class="hero-visual-card">
-              <div class="visual-header">
-                <div class="visual-avatar">
-                  <!-- Stethoscope SVG -->
-                  <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                </div>
-                <div class="visual-header-text">
-                  <h4>MediTrust Clinical Center</h4>
-                  <p>Comprehensive Multi-Specialty Hospital</p>
-                </div>
-              </div>
-
-              <!-- Quick Metrics in Visual -->
-              <div class="visual-stats-list">
-                <div class="visual-stat-box">
-                  <div class="visual-stat-number">99.4%</div>
-                  <div class="visual-stat-label">Patient Recovery Rate</div>
-                </div>
-                <div class="visual-stat-box">
-                  <div class="visual-stat-number">150k+</div>
-                  <div class="visual-stat-label">Patients Served</div>
-                </div>
-                <div class="visual-stat-box">
-                  <div class="visual-stat-number">&lt; 15 min</div>
-                  <div class="visual-stat-label">Average ER Response</div>
-                </div>
-                <div class="visual-stat-box">
-                  <div class="visual-stat-number">24/7</div>
-                  <div class="visual-stat-label">Trauma & ICU Unit</div>
-                </div>
-              </div>
-
-              <div class="visual-banner-alert">
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <span>Zero Wait-Time OPD Priority Booking Available</span>
-              </div>
-            </div>
-
-            <!-- Floating Pill Badges -->
-            <div class="floating-badge badge-top-right">
-              <div class="floating-icon icon-blue">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              </div>
-              <div class="floating-text">
-                <span>Verified Standards</span>
-                <strong>ISO 9001 Certified</strong>
-              </div>
-            </div>
-
-            <div class="floating-badge badge-bottom-left">
-              <div class="floating-icon icon-green">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              </div>
-              <div class="floating-text">
-                <span>Emergency Unit</span>
-                <strong>Active 24 Hours</strong>
-              </div>
-            </div>
+        <div class="hero-art">
+          <div class="hero-arch">
+            <svg class="hero-ecg" viewBox="0 0 400 120" fill="none" aria-hidden="true" focusable="false">
+              <path class="hero-ecg-line" d="M0 60 H110 L130 60 L145 20 L165 100 L185 40 L200 60 H400" />
+            </svg>
           </div>
+          <div class="hero-tile hero-tile-top">
+            <span class="hero-tile-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#clock"/></svg></span>
+            <span><strong>OPD hours</strong>Mon – Sat, 8:00 AM – 8:00 PM</span>
+          </div>
+          <a class="hero-tile hero-tile-bottom" href="#contact">
+            <span class="hero-tile-icon is-alert"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#phone"/></svg></span>
+            <span><strong>24/7 trauma hotline</strong>+1 (800) 555-0199 <em>(demo number)</em></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         3. About Us Section
-         ========================================================================== -->
-    <section class="section section-alt" id="about">
+    <!-- At a glance -->
+    <section class="glance" aria-label="MediTrust at a glance">
       <div class="container">
-        <div class="about-grid">
-          <!-- Narrative Content -->
-          <div class="about-content">
-            <span class="badge badge-secondary">About MediTrust</span>
-            <h3>Setting the Benchmark for Ethical, Patient-Centric Medicine</h3>
-            <p>
-              Founded with the belief that exceptional healthcare should be dignified, transparent, and universally accessible, MediTrust Hospital has grown into one of the country's most respected medical institutions.
-            </p>
-            <p>
-              Our campus integrates modern surgical suites, intensive trauma units, fully automated diagnostic laboratories, and dedicated recovery pavilions staffed by top board-certified practitioners.
-            </p>
+        <dl class="glance-list">
+          <div class="glance-item"><dt>Years of clinical service</dt><dd class="glance-num"><span data-count="25" data-suffix="+">25+</span></dd></div>
+          <div class="glance-item"><dt>Specialist doctors</dt><dd class="glance-num"><span data-count="50" data-suffix="+">50+</span></dd></div>
+          <div class="glance-item"><dt>Inpatient beds</dt><dd class="glance-num"><span data-count="450" data-suffix="+">450+</span></dd></div>
+          <div class="glance-item"><dt>Emergency and ICU cover</dt><dd class="glance-num"><span>24/7</span></dd></div>
+        </dl>
+      </div>
+    </section>
 
-            <!-- Mission & Vision Cards -->
-            <div class="mission-vision-grid">
-              <div class="mv-card">
-                <div class="mv-icon">
-                  <!-- Compass / Target SVG -->
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <h4>Our Mission</h4>
-                <p>To provide high-quality, compassionate clinical care by integrating advanced medical science with human warmth and moral responsibility.</p>
-              </div>
-
-              <div class="mv-card">
-                <div class="mv-icon">
-                  <!-- Eye Vision SVG -->
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                </div>
-                <h4>Our Vision</h4>
-                <p>To be the preeminent regional and international medical sanctuary, pioneering breakthroughs in preventive care and patient safety.</p>
-              </div>
-            </div>
-
-            <a href="#departments" class="btn btn-outline-primary">Explore Our Specialties</a>
-          </div>
-
-          <!-- About Statistics Showcase -->
-          <div class="about-stats-panel">
-            <div class="stat-card-featured">
-              <div class="stat-big-num">25+</div>
-              <h5>Years of Clinical Legacy</h5>
-              <p>Continuous clinical excellence and compassionate service to our communities.</p>
-            </div>
-
-            <div class="stat-card-featured">
-              <div class="stat-big-num">50+</div>
-              <h5>Renowned Specialists</h5>
-              <p>Top surgical minds, physicians, and pediatric experts across disciplines.</p>
-            </div>
-
-            <div class="stat-card-featured">
-              <div class="stat-big-num">450+</div>
-              <h5>Advanced Inpatient Beds</h5>
-              <p>Equipped with modern hemodynamic monitoring and sterile air controls.</p>
-            </div>
-
-            <div class="stat-card-featured">
-              <div class="stat-big-num">100%</div>
-              <h5>Commitment to Safety</h5>
-              <p>Zero-infection protocol implementation across all sterile operating theaters.</p>
-            </div>
-          </div>
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy" data-reveal>
+          <h2 id="about-title" class="section-title">Ethical, patient-centred medicine</h2>
+          <p>Founded on the belief that exceptional healthcare should be dignified, transparent and accessible, MediTrust Hospital has grown into a multi-specialty hospital for its community.</p>
+          <p>Our campus brings together modern surgical suites, an intensive trauma unit, an automated diagnostic laboratory and dedicated recovery pavilions.</p>
+          <a href="#departments" class="btn btn-outline-primary">Explore our specialties <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+        </div>
+        <div class="principles">
+          <article class="principle" data-reveal>
+            <h3>Our mission</h3>
+            <p>To provide high-quality, compassionate clinical care by combining advanced medical science with human warmth and moral responsibility.</p>
+          </article>
+          <article class="principle" data-reveal>
+            <h3>Our vision</h3>
+            <p>To be a leading regional and international medical centre, pioneering preventive care and patient safety.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         4. Departments Section
-         ========================================================================== -->
-    <section class="section" id="departments">
+    <!-- Departments -->
+    <section class="section section-tint" id="departments" aria-labelledby="dept-title">
       <div class="container">
-        <div class="section-header">
-          <span class="badge badge-primary">Clinical Specialties</span>
-          <h2 class="section-title">Specialized Medical Departments</h2>
-          <p class="section-description">
-            Each MediTrust department is led by experienced consultants and equipped with modern therapeutic tools to provide personalized diagnostic and therapeutic care.
-          </p>
-        </div>
+        <header class="section-head" data-reveal>
+          <h2 id="dept-title" class="section-title">Specialised medical departments</h2>
+          <p class="section-lead">Each department is led by experienced consultants and equipped with modern tools for personalised diagnosis and treatment.</p>
+        </header>
 
-        <div class="departments-grid">
-          <!-- Cardiology -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Heartbeat SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-            </div>
-            <h3>Cardiology</h3>
-            <p>Comprehensive cardiac care covering interventional angiography, bypass surgeries, pacemaker implantation, and preventative lifestyle management.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Digital Cardiac Catheterization Lab</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>24/7 Acute Heart Attack Center</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-
-          <!-- Neurology -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Brain / Neuro SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-            </div>
-            <h3>Neurology</h3>
-            <p>Dedicated neurological care for stroke prevention, epilepsy, Parkinson's disease, and nerve-related conditions.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Dedicated Stroke Thrombolysis Unit</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Minimally Invasive Neuro-Navigation</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-
-          <!-- Dermatology -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Skin / Dermatology SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"></path></svg>
-            </div>
-            <h3>Dermatology</h3>
-            <p>Expert care for skin, hair, and nail conditions including acne, eczema, psoriasis, and cosmetic dermatology.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Advanced Skin Treatment Suite</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Hair & Nail Disorder Clinic</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-
-          <!-- Orthopedics -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Bone / Joint Mobility SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-            </div>
-            <h3>Orthopedics</h3>
-            <p>Advanced joint replacements, trauma reconstruction, sports injuries, and comprehensive bone and joint care.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Joint Replacement Suite</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Sports Medicine & Rehabilitation</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-
-          <!-- Gynecology -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Women's Health / Gynecology SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M23 21v-2a4 4 0 00-3-3.87"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 3.13a4 4 0 010 7.75"></path></svg>
-            </div>
-            <h3>Gynecology</h3>
-            <p>Comprehensive women's health services including pregnancy care, reproductive health, and gynecological surgeries.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Prenatal & Maternity Care</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Women's Health & Wellness</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-
-          <!-- General Medicine -->
-          <div class="department-card">
-            <div class="dept-icon-wrapper">
-              <!-- Internal Medicine / Stethoscope SVG -->
-              <svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-            </div>
-            <h3>General Medicine</h3>
-            <p>Comprehensive primary care, chronic disease management (diabetes, hypertension, thyroid), and preventive health screenings.</p>
-            <div class="dept-features">
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Comprehensive Health Check Packages</span>
-              </div>
-              <div class="dept-feature-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Chronic Lifestyle Disorder Clinic</span>
-              </div>
-            </div>
-            <a href="#appointment" class="dept-cta">Book Department &rarr;</a>
-          </div>
-        </div>
+        <ul class="dept-list">
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart-pulse"/></svg></span>
+            <div class="dept-main"><h3>Cardiology</h3><p>Comprehensive cardiac care covering interventional angiography, bypass surgery, pacemaker implantation and preventive lifestyle management.</p></div>
+            <ul class="dept-features"><li>Digital cardiac catheterisation lab</li><li>24/7 acute heart attack centre</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="cardiology" aria-label="Book Cardiology">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#brain"/></svg></span>
+            <div class="dept-main"><h3>Neurology</h3><p>Dedicated neurological care for stroke prevention, epilepsy, Parkinson's disease and nerve-related conditions.</p></div>
+            <ul class="dept-features"><li>Dedicated stroke thrombolysis unit</li><li>Minimally invasive neuro-navigation</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="neurology" aria-label="Book Neurology">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#scan-face"/></svg></span>
+            <div class="dept-main"><h3>Dermatology</h3><p>Expert care for skin, hair and nail conditions including acne, eczema, psoriasis and cosmetic dermatology.</p></div>
+            <ul class="dept-features"><li>Advanced skin treatment suite</li><li>Hair and nail disorder clinic</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="dermatology" aria-label="Book Dermatology">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#bone"/></svg></span>
+            <div class="dept-main"><h3>Orthopedics</h3><p>Advanced joint replacement, trauma reconstruction, sports injuries and comprehensive bone and joint care.</p></div>
+            <ul class="dept-features"><li>Joint replacement suite</li><li>Sports medicine and rehabilitation</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="orthopedics" aria-label="Book Orthopedics">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#baby"/></svg></span>
+            <div class="dept-main"><h3>Gynecology</h3><p>Women's health services including pregnancy care, reproductive health and gynecological surgery.</p></div>
+            <ul class="dept-features"><li>Prenatal and maternity care</li><li>Women's health and wellness</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="gynecology" aria-label="Book Gynecology">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+          <li class="dept" data-reveal>
+            <span class="dept-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#stethoscope"/></svg></span>
+            <div class="dept-main"><h3>General Medicine</h3><p>Primary care, chronic disease management (diabetes, hypertension, thyroid) and preventive health screening.</p></div>
+            <ul class="dept-features"><li>Comprehensive health check packages</li><li>Chronic lifestyle disorder clinic</li></ul>
+            <a href="#appointment" class="dept-link" data-dept="medicine" aria-label="Book General Medicine">Book <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-right"/></svg></a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         5. Doctors Section
-         ========================================================================== -->
-    <section class="section section-alt" id="doctors">
+    <!-- Doctors (cards are rendered by js/main.js from the API) -->
+    <section class="section" id="doctors" aria-labelledby="doctors-title">
       <div class="container">
-        <div class="section-header">
-          <span class="badge badge-secondary">Medical Directory</span>
-          <h2 class="section-title">Meet Our Distinguished Specialists</h2>
-          <p class="section-description">
-            Our medical staff is composed of board-certified clinicians with decades of clinical and academic mastery.
-            <br><small class="text-muted">(All profiles below are fictional demo data for Phase 1)</small>
-          </p>
-        </div>
+        <header class="section-head" data-reveal>
+          <h2 id="doctors-title" class="section-title">Meet our specialists</h2>
+          <p class="section-lead">Find a doctor by specialty and book a consultation in a few steps. <span class="note">Profiles shown are demo data.</span></p>
+        </header>
 
-        <!-- Filter Buttons -->
-        <div class="doctors-filter">
-          <button type="button" class="filter-btn active" data-filter="all">All Specialists</button>
+        <div class="doctors-filter" role="group" aria-label="Filter doctors by specialty" data-reveal>
+          <button type="button" class="filter-btn active" data-filter="all">All specialists</button>
           <button type="button" class="filter-btn" data-filter="cardiology">Cardiology</button>
           <button type="button" class="filter-btn" data-filter="neurology">Neurology</button>
           <button type="button" class="filter-btn" data-filter="dermatology">Dermatology</button>
@@ -431,424 +190,206 @@
           <button type="button" class="filter-btn" data-filter="medicine">General Medicine</button>
         </div>
 
-        <!-- Doctors Cards Grid -->
-        <div class="doctors-grid" id="doctors-grid">
-          <!-- Doctors will be loaded dynamically from API -->
-        </div>
+        <div class="doctors-grid" id="doctors-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         6. Services Section
-         ========================================================================== -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge badge-primary">Comprehensive Care</span>
-          <h2 class="section-title">24/7 Clinical & Hospital Services</h2>
-          <p class="section-description">
-            From life-saving acute trauma intervention to automated lab testing and round-the-clock pharmacy dispensing, our integrated services ensure seamless continuity of care.
-          </p>
+    <!-- Why MediTrust -->
+    <section class="section why" id="why" aria-labelledby="why-title">
+      <div class="container why-grid">
+        <div class="why-intro" data-reveal>
+          <h2 id="why-title" class="section-title">Why MediTrust</h2>
+          <p class="section-lead">Care that is available when you need it, organised around you, and easy to reach before you ever walk in.</p>
+          <a href="chat.html" class="btn btn-light"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#message-circle"/></svg> Ask the AI health assistant</a>
+          <p class="why-note">The assistant gives general information from hospital documents. It does not diagnose or replace a doctor.</p>
         </div>
+        <ul class="why-list">
+          <li data-reveal><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#ambulance"/></svg></span><div><h3>Emergency care around the clock</h3><p>Our emergency department and trauma unit are open 24 hours a day, every day.</p></div></li>
+          <li data-reveal><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#users"/></svg></span><div><h3>Specialists across six departments</h3><p>Over 50 doctors from cardiology to general medicine, listed with their qualifications and OPD timings.</p></div></li>
+          <li data-reveal><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#file-text"/></svg></span><div><h3>Digital records and confirmation</h3><p>Paperless records, and a digital confirmation token for hassle-free check-in.</p></div></li>
+          <li data-reveal><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#message-circle"/></svg></span><div><h3>An assistant for everyday questions</h3><p>Get appointment help, department information and wellness tips from our AI assistant at any hour.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services / facilities -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 id="services-title" class="section-title">Advanced medical facilities</h2>
+          <p class="section-lead">From acute trauma care to automated lab testing and round-the-clock pharmacy, our integrated services keep your care continuous.</p>
+        </header>
 
         <div class="services-grid">
-          <!-- 1. Emergency Care -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-emergency">
-              <!-- Ambulance / Emergency SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            </div>
-            <h3>Emergency & Trauma Care</h3>
-            <p>Certified Level-1 Emergency Department operating 24 hours every day with dedicated resuscitation bays, cardiac resuscitation, and instant surgical triage.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Rapid ALS Ambulance Fleet Dispatch</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>On-call Multidisciplinary Trauma Surgeons</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Direct Access to Critical Resuscitation</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 2. Laboratory -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-lab">
-              <!-- Microscope / Lab Tube SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-            </div>
-            <h3>Automated Clinical Laboratory</h3>
-            <p>CAP-accredited laboratory delivering precision diagnostic pathology, biochemistry, hematology, microbiology, and molecular genetics with rapid digital reporting.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Ultra-fast 2-hour Routine Blood Panel Reports</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Sterile Home Sample Collection Available</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Barcode-tracked Barcode Identification</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 3. Pharmacy -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-pharmacy">
-              <!-- Pill / Medicine Box SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-            </div>
-            <h3>24/7 In-House Pharmacy</h3>
-            <p>Fully stocked pharmacy carrying verified pharmaceuticals, temperature-monitored biologics, oncology medicines, and surgical consumables overseen by licensed pharmacists.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Authentic 100% Sourced Medications</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Digital E-Prescription Fulfillment</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Medication Counseling & Dosage Guidance</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 4. Diagnostic Services -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-diagnostic">
-              <!-- Imaging / X-Ray Scanner SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
-            </div>
-            <h3>Advanced Diagnostic Radiology</h3>
-            <p>High-resolution imaging technology for early detection and precision treatment planning, managed by fellowship-trained radiologist consultants.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>3.0 Tesla MRI & 128-Slice Dual-Source CT</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>High-Resolution 4D Doppler Ultrasound</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Low-Radiation Digital Mammography & Bone DEXA</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 5. Inpatient & ICU -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-inpatient">
-              <!-- Bed / Room Hospital SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-            </div>
-            <h3>Critical Care & Inpatient Suites</h3>
-            <p>Modern intensive care units (ICU, CCU, NICU) paired with ergonomic private recovery rooms engineered to promote accelerated, infection-free healing.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>1:1 Patient-to-Nurse Critical Care Ratio</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>HEPA Filtered Positive Pressure Theaters</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Dedicated Family Counseling Rooms</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 6. Telehealth -->
-          <div class="service-card">
-            <div class="service-icon-box icon-box-telehealth">
-              <!-- Video / Screen Telehealth SVG -->
-              <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-            </div>
-            <h3>Virtual Telehealth Consults</h3>
-            <p>Connect securely with our clinical specialists from anywhere in the world for secondary opinions, lab report reviews, and post-surgery checkups.</p>
-            <ul class="service-features-list">
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>HIPAA-Compliant Encrypted Video Calls</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Digital Prescription Delivery to App</span>
-              </li>
-              <li>
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span>Fast Appointment Slot Confirmations</span>
-              </li>
-            </ul>
-          </div>
+          <article class="service" data-reveal>
+            <span class="service-icon is-alert"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#siren"/></svg></span>
+            <h3>Emergency and trauma care</h3>
+            <p>An emergency department operating 24 hours every day, with dedicated resuscitation bays, cardiac resuscitation and instant surgical triage.</p>
+            <ul><li>Rapid ALS ambulance dispatch</li><li>On-call multidisciplinary trauma surgeons</li><li>Direct access to critical resuscitation</li></ul>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#flask-conical"/></svg></span>
+            <h3>Automated clinical laboratory</h3>
+            <p>Diagnostic pathology, biochemistry, hematology, microbiology and molecular genetics, with rapid digital reporting.</p>
+            <ul><li>2-hour routine blood panel reports</li><li>Home sample collection available</li><li>Barcode-tracked sample identification</li></ul>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pill"/></svg></span>
+            <h3>24/7 in-house pharmacy</h3>
+            <p>A fully stocked pharmacy with temperature-monitored biologics, oncology medicines and surgical consumables, overseen by licensed pharmacists.</p>
+            <ul><li>Sourced, verified medications</li><li>Digital e-prescription fulfilment</li><li>Medication counselling and dosage guidance</li></ul>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#scan-line"/></svg></span>
+            <h3>Advanced diagnostic radiology</h3>
+            <p>High-resolution imaging for early detection and precise treatment planning, managed by fellowship-trained radiologists.</p>
+            <ul><li>3.0 Tesla MRI and 128-slice CT</li><li>High-resolution 4D Doppler ultrasound</li><li>Low-radiation mammography and bone DEXA</li></ul>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#bed-double"/></svg></span>
+            <h3>Critical care and inpatient suites</h3>
+            <p>Intensive care units (ICU, CCU, NICU) and private recovery rooms designed for faster, infection-free healing.</p>
+            <ul><li>1:1 patient-to-nurse critical care ratio</li><li>HEPA-filtered positive-pressure theatres</li><li>Dedicated family counselling rooms</li></ul>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#video"/></svg></span>
+            <h3>Virtual telehealth consults</h3>
+            <p>Connect securely with our specialists from anywhere for second opinions, lab report reviews and post-surgery check-ups.</p>
+            <ul><li>Encrypted video calls</li><li>Digital prescription delivery to the app</li><li>Fast appointment slot confirmation</li></ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         7. Appointment CTA & Booking Section
-         ========================================================================== -->
-    <section class="appointment-section" id="appointment">
-      <div class="container">
-        <div class="appointment-wrapper">
-          <!-- CTA Pitch & Instructions -->
-          <div class="appointment-info">
-            <span class="badge badge-emergency">Easy Scheduling</span>
-            <h2>Book Your Doctor Consultation in Minutes</h2>
-            <p>
-              Experience seamless scheduling with MediTrust. Select your desired department or specific doctor, pick a convenient time slot, and avoid waiting room queues.
-            </p>
+    <!-- Appointment -->
+    <section class="section appointment" id="appointment" aria-labelledby="appt-title">
+      <div class="container appointment-grid">
+        <div class="appointment-info" data-reveal>
+          <h2 id="appt-title" class="section-title">Book a consultation in minutes</h2>
+          <p class="section-lead">Choose a department or a specific doctor, pick a time slot, and skip the waiting-room queue.</p>
+          <ul class="perks">
+            <li><span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#clock"/></svg></span><div><h3>Priority for confirmed appointments</h3><p>Confirmed appointments are prioritised by our OPD coordinators.</p></div></li>
+            <li><span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#shield-check"/></svg></span><div><h3>Specialists across six departments</h3><p>Choose from 50+ doctors, each listed with qualifications.</p></div></li>
+            <li><span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg></span><div><h3>Instant digital confirmation</h3><p>Receive a confirmation token for hassle-free check-in.</p></div></li>
+          </ul>
+          <p class="demo-note"><strong>Demo mode:</strong> booking runs in the browser with full validation. Database persistence is not connected yet.</p>
+        </div>
 
-            <div class="appointment-perks">
-              <div class="perk-item">
-                <div class="perk-icon">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <div class="perk-text">
-                  <h4>Guaranteed Zero Wait-Time</h4>
-                  <p>Confirmed appointments are prioritized by our OPD coordinators.</p>
-                </div>
+        <div class="appointment-card" data-reveal>
+          <h3>Schedule a consultation</h3>
+          <p class="card-lead">Enter the patient's details to request an appointment.</p>
+          <form id="appointmentForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label for="appointmentName">Patient full name *</label>
+                <input type="text" id="appointmentName" class="form-control" placeholder="e.g. Eleanor Vance" autocomplete="name" required>
+                <div class="error-feedback">Please enter patient name</div>
               </div>
-
-              <div class="perk-item">
-                <div class="perk-icon">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                </div>
-                <div class="perk-text">
-                  <h4>Top Accredited Specialists</h4>
-                  <p>Choose from over 50+ board-certified medical leaders.</p>
-                </div>
+              <div class="form-group">
+                <label for="appointmentEmail">Email address *</label>
+                <input type="email" id="appointmentEmail" class="form-control" placeholder="e.g. eleanor@example.com" autocomplete="email" required>
+                <div class="error-feedback">Please enter valid email</div>
               </div>
-
-              <div class="perk-item">
-                <div class="perk-icon">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                </div>
-                <div class="perk-text">
-                  <h4>Instant Digital Confirmation</h4>
-                  <p>Receive digital confirmation token for hassle-free check-in.</p>
-                </div>
+              <div class="form-group">
+                <label for="appointmentPhone">Phone number *</label>
+                <input type="tel" id="appointmentPhone" class="form-control" placeholder="e.g. 555-019-2834" autocomplete="tel" required>
+                <div class="error-feedback">Please enter phone number</div>
+              </div>
+              <div class="form-group">
+                <label for="appointmentDept">Department *</label>
+                <select id="appointmentDept" class="form-control" required>
+                  <option value="">Select specialty</option>
+                  <option value="cardiology">Cardiology</option>
+                  <option value="neurology">Neurology</option>
+                  <option value="dermatology">Dermatology</option>
+                  <option value="orthopedics">Orthopedics</option>
+                  <option value="gynecology">Gynecology</option>
+                  <option value="medicine">General Medicine</option>
+                </select>
+                <div class="error-feedback">Please select a department</div>
+              </div>
+              <div class="form-group">
+                <label for="appointmentDoctor">Doctor (optional)</label>
+                <select id="appointmentDoctor" class="form-control">
+                  <option value="">Select doctor (or any available)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="appointmentDate">Preferred date *</label>
+                <input type="date" id="appointmentDate" class="form-control" required>
+                <div class="error-feedback">Please choose a valid date</div>
+              </div>
+              <div class="form-group">
+                <label for="appointmentTime">Preferred time slot *</label>
+                <select id="appointmentTime" class="form-control" required>
+                  <option value="">Select time slot</option>
+                  <option value="09:00 AM - 11:00 AM">Morning (09:00 AM - 11:00 AM)</option>
+                  <option value="11:30 AM - 01:30 PM">Midday (11:30 AM - 01:30 PM)</option>
+                  <option value="02:30 PM - 04:30 PM">Afternoon (02:30 PM - 04:30 PM)</option>
+                  <option value="05:00 PM - 07:30 PM">Evening (05:00 PM - 07:30 PM)</option>
+                </select>
+                <div class="error-feedback">Please select a time slot</div>
+              </div>
+              <div class="form-group form-group-full">
+                <label for="appointmentNotes">Reason for visit (optional)</label>
+                <textarea id="appointmentNotes" class="form-control" rows="3" placeholder="Describe symptoms or the reason for your consultation"></textarea>
+              </div>
+              <div class="form-group form-group-full">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Request appointment</button>
+                <p class="form-note"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#lock"/></svg> Patient information is kept confidential.</p>
               </div>
             </div>
-
-            <div class="demo-disclaimer-box" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); color: #d1ece8;">
-              <strong>Phase 1 Notice:</strong> This appointment module operates in client-side demonstration mode with full frontend validation. Database persistence connects in Phase 2.
-            </div>
-          </div>
-
-          <!-- Appointment Booking Form Card -->
-          <div class="appointment-card">
-            <div class="form-header-card">
-              <h3>Schedule a Consultation</h3>
-              <p>Please enter the patient details below to book an appointment.</p>
-            </div>
-
-            <form id="appointmentForm" novalidate>
-              <div class="form-grid">
-                <!-- Patient Name -->
-                <div class="form-group form-group-full">
-                  <label for="appointmentName">Patient Full Name *</label>
-                  <input type="text" id="appointmentName" class="form-control" placeholder="e.g. Eleanor Vance" required>
-                  <div class="error-feedback">Please enter patient name</div>
-                </div>
-
-                <!-- Email -->
-                <div class="form-group">
-                  <label for="appointmentEmail">Email Address *</label>
-                  <input type="email" id="appointmentEmail" class="form-control" placeholder="e.g. eleanor@example.com" required>
-                  <div class="error-feedback">Please enter valid email</div>
-                </div>
-
-                <!-- Phone -->
-                <div class="form-group">
-                  <label for="appointmentPhone">Phone Number *</label>
-                  <input type="tel" id="appointmentPhone" class="form-control" placeholder="e.g. 555-019-2834" required>
-                  <div class="error-feedback">Please enter phone number</div>
-                </div>
-
-<!-- Department Selection -->
-                <div class="form-group">
-                  <label for="appointmentDept">Department *</label>
-                  <select id="appointmentDept" class="form-control" required>
-                    <option value="">Select Specialty</option>
-                    <option value="cardiology">Cardiology</option>
-                    <option value="neurology">Neurology</option>
-                    <option value="dermatology">Dermatology</option>
-                    <option value="orthopedics">Orthopedics</option>
-                    <option value="gynecology">Gynecology</option>
-                    <option value="medicine">General Medicine</option>
-                  </select>
-                  <div class="error-feedback">Please select a department</div>
-                </div>
-
-                <!-- Doctor Selection (Dynamic) -->
-                <div class="form-group">
-                  <label for="appointmentDoctor">Doctor (Optional)</label>
-                  <select id="appointmentDoctor" class="form-control">
-                    <option value="">Select Doctor (or Any Available)</option>
-                  </select>
-                </div>
-
-                <!-- Date -->
-                <div class="form-group">
-                  <label for="appointmentDate">Preferred Date *</label>
-                  <input type="date" id="appointmentDate" class="form-control" required>
-                  <div class="error-feedback">Please choose a valid date</div>
-                </div>
-
-                <!-- Time Slot -->
-                <div class="form-group">
-                  <label for="appointmentTime">Preferred Time Slot *</label>
-                  <select id="appointmentTime" class="form-control" required>
-                    <option value="">Select Time Slot</option>
-                    <option value="09:00 AM - 11:00 AM">Morning (09:00 AM - 11:00 AM)</option>
-                    <option value="11:30 AM - 01:30 PM">Midday (11:30 AM - 01:30 PM)</option>
-                    <option value="02:30 PM - 04:30 PM">Afternoon (02:30 PM - 04:30 PM)</option>
-                    <option value="05:00 PM - 07:30 PM">Evening (05:00 PM - 07:30 PM)</option>
-                  </select>
-                  <div class="error-feedback">Please select a time slot</div>
-                </div>
-
-                <!-- Reason / Notes -->
-                <div class="form-group form-group-full">
-                  <label for="appointmentNotes">Brief Reason / Medical Notes (Optional)</label>
-                  <textarea id="appointmentNotes" class="form-control" rows="3" placeholder="Describe symptoms or reasons for consultation..."></textarea>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="form-group form-group-full" style="margin-top: 0.5rem;">
-                  <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-                    Confirm Appointment Request
-                  </button>
-                  <p class="form-note">ðŸ”’ Patient information is kept strictly confidential and secure.</p>
-                </div>
-              </div>
-            </form>
-          </div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         8. Contact Section
-         ========================================================================== -->
-    <section class="section section-alt" id="contact">
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-header">
-          <span class="badge badge-secondary">Get In Touch</span>
-          <h2 class="section-title">Emergency Helpline &amp; Hospital Inquiries</h2>
-          <p class="section-description">
-            Need urgent medical help or have questions regarding outpatient appointments, health insurance, or medical reports? Our administration desk is available 24/7.
-          </p>
-        </div>
+        <header class="section-head" data-reveal>
+          <h2 id="contact-title" class="section-title">Contact and emergency</h2>
+          <p class="section-lead">Questions about appointments, insurance or medical reports? Our administration desk is available around the clock.</p>
+        </header>
 
         <div class="contact-grid">
-          <!-- Contact Details Cards -->
-          <div class="contact-info-column">
-            <div class="contact-info-list">
-              <!-- Location -->
-              <div class="contact-info-card">
-                <div class="contact-info-icon">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                </div>
-                <div class="contact-info-text">
-                  <h4>Hospital Campus</h4>
-                  <p>742 Health Boulevard, Medical District, Metro City 94016 (Demo)</p>
-                  <strong>Main Wing, Blocks A &amp; B</strong>
-                </div>
-              </div>
-
-              <!-- Emergency Line -->
-              <div class="contact-info-card">
-                <div class="contact-info-icon" style="background-color: var(--emergency-light); color: var(--emergency);">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                </div>
-                <div class="contact-info-text">
-                  <h4>24/7 Emergency &amp; Ambulance</h4>
-                  <p>Dedicated line for critical trauma and urgent dispatch:</p>
-                  <strong style="color: var(--emergency); font-size: 1.0625rem;">+1 (800) 555-0199 (Sample)</strong>
-                </div>
-              </div>
-
-              <!-- Email -->
-              <div class="contact-info-card">
-                <div class="contact-info-icon">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                </div>
-                <div class="contact-info-text">
-                  <h4>Official Inquiries</h4>
-                  <p>Inquiries, corporate wellness, &amp; feedback:</p>
-                  <strong>contact@meditrust-hospital.demo</strong>
-                </div>
-              </div>
-
-              <!-- Operating Hours -->
-              <div class="contact-info-card">
-                <div class="contact-info-icon">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <div class="contact-info-text">
-                  <h4>Operating Hours</h4>
-                  <p>Emergency Department: <strong>24 Hours / 7 Days</strong></p>
-                  <p>Outpatient Clinics (OPD): <strong>Mon - Sat 08:00 AM - 08:00 PM</strong></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="demo-disclaimer-box">
-              <strong>Sample Data Notice:</strong> All phone numbers, addresses, and email contacts displayed above are fictional placeholders configured for Phase 1 frontend demonstration.
-            </div>
+          <div class="contact-info" data-reveal>
+            <ul class="contact-list">
+              <li><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#map-pin"/></svg></span><div><h3>Hospital campus</h3><p>742 Health Boulevard, Medical District, Metro City 94016 <em>(demo address)</em></p><p>Main Wing, Blocks A and B</p></div></li>
+              <li><span class="contact-icon is-alert"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#phone"/></svg></span><div><h3>24/7 emergency and ambulance</h3><p><a href="tel:+18005550199" class="contact-emergency">+1 (800) 555-0199</a> <em>(demo number)</em></p></div></li>
+              <li><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg></span><div><h3>Official enquiries</h3><p>contact@meditrust-hospital.demo</p></div></li>
+              <li><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#clock"/></svg></span><div><h3>Operating hours</h3><p>Emergency department: <strong>24 hours, 7 days</strong></p><p>Outpatient clinics: <strong>Mon – Sat, 8:00 AM – 8:00 PM</strong></p></div></li>
+            </ul>
+            <p class="demo-note"><strong>Sample data:</strong> all phone numbers, addresses and email contacts on this page are fictional placeholders.</p>
           </div>
 
-          <!-- Contact Form -->
-          <div class="contact-form-wrapper">
-            <h3>Send an Online Message</h3>
-            <p>Fill out the form below. For real emergency needs, please call the 24/7 hotline directly.</p>
-
+          <div class="contact-form" data-reveal>
+            <h3>Send us a message</h3>
+            <p class="card-lead">For a real emergency, call the 24/7 hotline directly.</p>
             <form id="contactInquiryForm" novalidate>
-              <div class="form-group" style="margin-bottom: 1.25rem;">
-                <label for="contactName">Your Name *</label>
-                <input type="text" id="contactName" class="form-control" placeholder="Enter full name" required>
-                <div class="error-feedback">Please provide your name</div>
+              <div class="form-stack">
+                <div class="form-group">
+                  <label for="contactName">Your name *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter full name" autocomplete="name" required>
+                  <div class="error-feedback">Please provide your name</div>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email address *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="Enter email address" autocomplete="email" required>
+                  <div class="error-feedback">Please provide a valid email</div>
+                </div>
+                <div class="form-group">
+                  <label for="contactSubject">Subject *</label>
+                  <input type="text" id="contactSubject" class="form-control" placeholder="e.g. General enquiry, insurance, report query" required>
+                  <div class="error-feedback">Please provide a subject</div>
+                </div>
+                <div class="form-group">
+                  <label for="contactMessage">Message *</label>
+                  <textarea id="contactMessage" class="form-control" rows="4" placeholder="How can our clinical desk help?" required></textarea>
+                  <div class="error-feedback">Please enter your message (min 10 characters)</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#send"/></svg> Send message</button>
               </div>
-
-              <div class="form-group" style="margin-bottom: 1.25rem;">
-                <label for="contactEmail">Email Address *</label>
-                <input type="email" id="contactEmail" class="form-control" placeholder="Enter email address" required>
-                <div class="error-feedback">Please provide a valid email</div>
-              </div>
-
-              <div class="form-group" style="margin-bottom: 1.25rem;">
-                <label for="contactSubject">Subject *</label>
-                <input type="text" id="contactSubject" class="form-control" placeholder="e.g. General Inquiry, Insurance, Report Query" required>
-                <div class="error-feedback">Please provide a subject</div>
-              </div>
-
-              <div class="form-group" style="margin-bottom: 1.75rem;">
-                <label for="contactMessage">Message *</label>
-                <textarea id="contactMessage" class="form-control" rows="4" placeholder="How can our clinical desk assist you?" required></textarea>
-                <div class="error-feedback">Please enter your message (min 10 characters)</div>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <!-- Send Arrow SVG -->
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-                Send Message (Demo)
-              </button>
             </form>
           </div>
         </div>
@@ -856,57 +397,30 @@
     </section>
   </main>
 
-  <!-- ==========================================================================
-       9. Footer
-       ========================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Brand & Mission Summary -->
-        <div class="footer-column footer-brand">
-          <a href="#home" class="brand-logo" aria-label="MediTrust Home">
-            <div class="brand-icon">
-              <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
-            </div>
-            <div class="brand-text" style="color:#ffffff;">Medi<span>Trust</span></div>
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" aria-label="MediTrust Hospital, home">
+            <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"/></svg></span>
+            <span class="brand-text">Medi<span>Trust</span></span>
           </a>
-          <p>
-            MediTrust is an advanced clinical institution providing ethical, patient-first healthcare through world-class medical specialists and advanced diagnostic standards.
-          </p>
-          <div class="footer-social-links">
-            <a href="#" class="social-icon-btn" aria-label="Twitter Placeholder">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
-            </a>
-            <a href="#" class="social-icon-btn" aria-label="Facebook Placeholder">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
-            </a>
-            <a href="#" class="social-icon-btn" aria-label="LinkedIn Placeholder">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="#" class="social-icon-btn" aria-label="YouTube Placeholder">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33zM9.75 15.02V8.54l5.7 3.24-5.7 3.24z"></path></svg>
-            </a>
-          </div>
+          <p>Ethical, patient-first healthcare through medical specialists and advanced diagnostic services.</p>
         </div>
-
-        <!-- Quick Navigation -->
-        <div class="footer-column">
-          <h4>Navigation</h4>
-          <ul class="footer-links-list">
-            <li><a href="#home">Home</a></li>
+        <nav aria-label="Footer navigation">
+          <h2 class="footer-title">Navigate</h2>
+          <ul class="footer-links">
             <li><a href="#about">About MediTrust</a></li>
-            <li><a href="#departments">Medical Specialties</a></li>
-            <li><a href="#doctors">Consultant Doctors</a></li>
-            <li><a href="#services">Clinical Services</a></li>
-            <li><a href="#appointment">Book Appointment</a></li>
-            <li><a href="#contact">Contact &amp; Emergency</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#appointment">Book an appointment</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
-        </div>
-
-<!-- Clinical Departments -->
-        <div class="footer-column">
-          <h4>Specialties</h4>
-          <ul class="footer-links-list">
+        </nav>
+        <div>
+          <h2 class="footer-title">Specialties</h2>
+          <ul class="footer-links">
             <li><a href="#departments">Cardiology</a></li>
             <li><a href="#departments">Neurology</a></li>
             <li><a href="#departments">Dermatology</a></li>
@@ -915,40 +429,20 @@
             <li><a href="#departments">General Medicine</a></li>
           </ul>
         </div>
-
-        <!-- Emergency & Hours Info -->
-        <div class="footer-column">
-          <h4>Emergency &amp; Location</h4>
-          <div class="footer-contact-item">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            <span>742 Health Boulevard, Metro City 94016</span>
-          </div>
-          <div class="footer-contact-item">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-            <span>Emergency 24/7: <strong>+1 (800) 555-0199</strong></span>
-          </div>
-          <div class="footer-contact-item">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>Trauma/ICU: Open 24/7/365</span>
-          </div>
+        <div>
+          <h2 class="footer-title">Emergency and location</h2>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#map-pin"/></svg> 742 Health Boulevard, Metro City 94016</li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#phone"/></svg> <a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#clock"/></svg> Trauma and ICU open 24/7</li>
+          </ul>
         </div>
       </div>
-
-      <!-- Footer Bottom -->
       <div class="footer-bottom">
-        <p>&copy; 2026 MediTrust Hospital &amp; Medical Research Institute. Phase 1 Frontend Demonstration.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Patient Rights</a>
-          <a href="#">Terms of Care</a>
-        </div>
+        <p>&copy; 2026 MediTrust Hospital. Demonstration website: addresses, numbers and doctor profiles are placeholders.</p>
       </div>
     </div>
   </footer>
-
-  <!-- ==========================================================================
-       Modals: Appointment Confirmation, Login, Sign Up
-       ========================================================================== -->
 
   <!-- 1. Appointment Confirmation Pass Modal -->
   <div class="modal-overlay" id="appointmentConfirmationModal" role="dialog" aria-modal="true" aria-labelledby="modalPassTitle">
@@ -1154,75 +648,14 @@
     </div>
   </div>
 
-  <!-- JavaScript Entry Point -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      initChatbotWidget();
-    });
-
-function initChatbotWidget() {
-      const widget = document.getElementById('chatbotWidget');
-      const toggle = document.getElementById('chatbotToggle');
-      const popup = document.getElementById('chatbotPopup');
-      const closeBtn = document.getElementById('chatbotPopupClose');
-      const startChatBtn = document.getElementById('chatbotStartChat');
-
-      function navigateToChat() {
-        if (window.isAuthenticatedAny && window.isAuthenticatedAny()) {
-          window.location.href = 'chat.html';
-        } else {
-          window.location.href = 'login.html?redirect=chat.html';
-        }
-      }
-
-      if (!widget || !toggle || !popup || !closeBtn || !startChatBtn) return;
-
-      function openPopup() {
-        popup.classList.remove('hidden');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.querySelector('.chatbot-icon-open').classList.add('hidden');
-        toggle.querySelector('.chatbot-icon-close').classList.remove('hidden');
-      }
-
-      function closePopup() {
-        popup.classList.add('hidden');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.querySelector('.chatbot-icon-open').classList.remove('hidden');
-        toggle.querySelector('.chatbot-icon-close').classList.add('hidden');
-      }
-
-      toggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (popup.classList.contains('hidden')) {
-          openPopup();
-        } else {
-          closePopup();
-        }
-      });
-
-      closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closePopup();
-      });
-
-      startChatBtn.addEventListener('click', navigateToChat);
-
-      // Close on outside click
-      document.addEventListener('click', (e) => {
-        if (!widget.contains(e.target)) {
-          closePopup();
-        }
-      });
-
-      // Close on Escape
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closePopup();
-        }
-      });
-    }
-  </script>
+  <script src="js/chatbot-widget.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

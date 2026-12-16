@@ -19,9 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initDateConstraints();
   initPlaceholderLinks();
+  initDepartmentLinks();
   handlePreselectedDoctor(); // Handle doctor selection from chat
   // Auth modals are now initialized by auth.js initMainWebsiteAuth()
 });
+
+/* Scroll to a section: through Lenis when home.js started it, natively otherwise. */
+function scrollToSection(el) {
+  if (!el) return;
+  if (window.lenis) window.lenis.scrollTo(el, { offset: -76 });
+  else el.scrollIntoView({ behavior: 'smooth' });
+}
 
 /* ==========================================================================
    1. Sticky Header & Back-to-top / Shadow Effect
@@ -161,48 +169,40 @@ function renderDoctorCards(doctors) {
 
   grid.innerHTML = doctors.map(doctor => {
     const specialtyKey = getSpecialtyKey(doctor.specialization);
-    const photoUrl = getDoctorPhotoUrl(doctor.photo_path);
+    const photoUrl = esc(getDoctorPhotoUrl(doctor.photo_path));
+    const name = esc(doctor.name);
     return `
-      <div class="doctor-card" data-specialty="${specialtyKey}" data-doctor-id="${doctor.doctor_id}">
-        <div class="doctor-header">
-          <div class="doctor-avatar-circle">
-            <img src="${photoUrl}" alt="${doctor.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <svg class="fallback-avatar" width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+      <article class="doctor-card" data-specialty="${specialtyKey}" data-doctor-id="${esc(doctor.doctor_id)}">
+        <div class="doctor-top">
+          <div class="doctor-photo">
+            <img src="${photoUrl}" alt="Portrait of ${name}" width="88" height="88" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg class="fallback-avatar" width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
           </div>
-          <span class="doctor-status-badge"><span class="status-dot"></span> Available Today</span>
-        </div>
-        <div class="doctor-body">
-          <span class="doctor-specialty-badge">${doctor.specialization.split('(')[0].trim()}</span>
-          <h3 class="doctor-name">${doctor.name} <span class="demo-tag">Demo</span></h3>
-          <p class="doctor-qualification">${doctor.qualifications}</p>
-
-          <div class="doctor-details-list">
-            <div class="detail-row">
-              <span>Experience:</span>
-              <strong>${doctor.experience_years}+ Years</strong>
-            </div>
-            <div class="detail-row">
-              <span>OPD Timings:</span>
-              <strong>${doctor.available_from} - ${doctor.available_to}</strong>
-            </div>
-            <div class="detail-row">
-              <span>Phone:</span>
-              <strong>${doctor.phone}</strong>
-            </div>
-          </div>
-
-          <div class="doctor-footer">
-            <button type="button" class="btn btn-primary btn-sm btn-doctor-book" data-doctor="${doctor.name}" data-department="${specialtyKey}" data-doctor-id="${doctor.doctor_id}" style="width: 100%;">
-              Book Consultation
-            </button>
+          <div class="doctor-id">
+            <span class="doctor-specialty">${esc(doctor.specialization.split('(')[0].trim())}</span>
+            <h3 class="doctor-name">${name} <span class="demo-tag">Demo</span></h3>
+            <p class="doctor-qualification">${esc(doctor.qualifications)}</p>
           </div>
         </div>
-      </div>
+        <dl class="doctor-meta">
+          <div><dt>Experience</dt><dd>${esc(doctor.experience_years)}+ years</dd></div>
+          <div><dt>OPD timings</dt><dd>${esc(doctor.available_from)} - ${esc(doctor.available_to)}</dd></div>
+          <div><dt>Phone</dt><dd>${esc(doctor.phone)}</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary btn-sm btn-doctor-book" data-doctor="${name}" data-department="${specialtyKey}" data-doctor-id="${esc(doctor.doctor_id)}">
+          Book consultation
+        </button>
+      </article>
     `;
   }).join('');
 
   // Re-bind booking buttons
   bindDoctorBookingButtons();
+  document.dispatchEvent(new CustomEvent('doctors:rendered'));
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function getSpecialtyKey(specialization) {
@@ -218,7 +218,7 @@ function getSpecialtyKey(specialization) {
 
 function initDoctorFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const doctorCards = document.querySelectorAll('.doctor-card');
+  const doctorCards = document.querySelectorAll('.doctor-card');  // rendered once; filtering only toggles .hidden
 
   if (!filterBtns.length || !doctorCards.length) return;
 
@@ -237,6 +237,7 @@ function initDoctorFilters() {
           card.classList.add('hidden');
         }
       });
+      document.dispatchEvent(new CustomEvent('doctors:filtered'));
     });
   });
 
@@ -278,7 +279,7 @@ function bindDoctorBookingButtons() {
 
       const appointmentSection = document.getElementById('appointment');
       if (appointmentSection) {
-        appointmentSection.scrollIntoView({ behavior: 'smooth' });
+        scrollToSection(appointmentSection);
         showToast(`Selected ${doctorName} for appointment`, 'info');
       }
     });
@@ -320,6 +321,18 @@ function initDepartmentDoctorSync() {
   });
 }
 
+/* Department rows: "Book" preselects that department in the appointment form */
+function initDepartmentLinks() {
+  document.querySelectorAll('.dept-link[data-dept]').forEach(link => {
+    link.addEventListener('click', () => {
+      const deptSelect = document.getElementById('appointmentDept');
+      if (!deptSelect) return;
+      deptSelect.value = link.dataset.dept;
+      populateDoctorsByDepartment(link.dataset.dept);
+    });
+  });
+}
+
 /* ==========================================================================
    5b. Handle Pre-selected Doctor from Chat
    ========================================================================== */
@@ -352,7 +365,7 @@ function handlePreselectedDoctor() {
     // Scroll to appointment section
     const appointmentSection = document.getElementById('appointment');
     if (appointmentSection) {
-      appointmentSection.scrollIntoView({ behavior: 'smooth' });
+      scrollToSection(appointmentSection);
       showToast(`Pre-selected ${name} for appointment`, 'info');
     }
 

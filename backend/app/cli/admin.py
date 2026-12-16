@@ -38,7 +38,7 @@ async def create_admin(
 
         auth_service = AuthService(db)
 
-        user_data = UserCreate(email=email, password=password)
+        user_data = UserCreate(email=email, password=password, full_name=name)
 
         user = await auth_service.create_user(user_data, role="admin")
 

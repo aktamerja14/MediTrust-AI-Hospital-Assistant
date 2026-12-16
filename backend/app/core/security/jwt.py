@@ -1,5 +1,6 @@
 """JWT token creation and validation utilities."""
 import logging
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
@@ -43,6 +44,7 @@ def create_access_token(
         "exp": expire,
         "iat": datetime.now(timezone.utc),
         "type": "access",
+        "jti": uuid.uuid4().hex,
     }
 
     if extra_claims:

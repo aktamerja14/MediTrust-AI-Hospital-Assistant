@@ -1,7 +1,7 @@
 """Authentication request/response schemas."""
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
+from pydantic import BaseModel, EmailStr, Field, ConfigDict, field_validator
 
 
 class TokenPayload(BaseModel):
@@ -11,6 +11,7 @@ class TokenPayload(BaseModel):
     exp: int
     iat: int
     type: str = "access"
+    jti: Optional[str] = None  # unique token id, used to revoke the token on logout
 
     model_config = ConfigDict(extra="allow")
 
@@ -18,6 +19,18 @@ class TokenPayload(BaseModel):
 class UserBase(BaseModel):
     """Base user schema with common fields."""
     email: EmailStr = Field(..., description="User email address")
+
+
+def _clean_name(value: Optional[str]) -> Optional[str]:
+    """Trim a display name; blank means "not provided"."""
+    if value is None:
+        return None
+    value = " ".join(value.split())
+    if not value:
+        return None
+    if len(value) < 2:
+        raise ValueError("Name must be at least 2 characters")
+    return value
 
 
 class UserCreate(UserBase):
@@ -28,6 +41,9 @@ class UserCreate(UserBase):
         max_length=128,
         description="User password (min 8 characters)"
     )
+    full_name: Optional[str] = Field(default=None, max_length=100, description="Display name")
+
+    _trim_name = field_validator("full_name")(_clean_name)
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -74,6 +90,7 @@ class Token(BaseModel):
 class UserResponse(UserBase):
     """User response schema (safe fields only)."""
     id: str = Field(..., description="User unique identifier")
+    full_name: Optional[str] = Field(default=None, description="Display name")
     role: str = Field(..., description="User role (patient, admin)")
     is_active: bool = Field(default=True, description="User active status")
     created_at: datetime = Field(..., description="Account creation timestamp")
@@ -90,6 +107,22 @@ class UserResponse(UserBase):
             }
         }
     )
+
+
+class UserProfileUpdate(BaseModel):
+    """Editable profile fields. Email and role can never be changed here."""
+    full_name: str = Field(..., max_length=100, description="Display name")
+
+    model_config = ConfigDict(extra="forbid")
+
+    _trim_name = field_validator("full_name")(_clean_name)
+
+    @field_validator("full_name")
+    @classmethod
+    def _not_blank(cls, value: Optional[str]) -> str:
+        if not value:
+            raise ValueError("Name cannot be blank")
+        return value
 
 
 class UserInDB(UserResponse):

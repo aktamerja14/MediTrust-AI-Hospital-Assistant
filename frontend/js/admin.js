@@ -164,7 +164,8 @@ const AdminAuth = {
     }
   },
 
-  logout() {
+  async logout() {
+    await revokeServerSessions([ADMIN_TOKEN_KEY]);
     clearAuthData(true);
 
     showToast('You have been signed out', 'info');
