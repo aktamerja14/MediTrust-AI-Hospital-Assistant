@@ -73,6 +73,13 @@ function getAuthHeaderAny() {
   return {};
 }
 
+// Ask the backend to invalidate every token stored in this browser, so signing out ends the session for real.
+async function revokeServerSessions(keys = [PATIENT_TOKEN_KEY, ADMIN_TOKEN_KEY]) {
+  await Promise.all(keys.filter((k) => isAuthenticated(k)).map((key) =>
+    fetch(`${API_BASE}/auth/logout`, { method: 'POST', headers: getAuthHeader(key), keepalive: true }).catch(() => {})
+  ));
+}
+
 async function verifyToken(tokenKey = PATIENT_TOKEN_KEY) {
   try {
     const response = await fetch(`${API_BASE}/auth/me`, {
@@ -197,12 +204,12 @@ function initMainWebsiteAuth() {
     if (userData && (userData.role === 'patient' || userData.role === 'admin')) {
       showUserProfile(authButtonsContainer, userData);
     } else {
-      clearAllAuthData();
+      clearAuthData(tokenKey === ADMIN_TOKEN_KEY);
       showAuthButtons(authButtonsContainer);
       bindModalAuthForms();
     }
   }).catch(() => {
-    clearAllAuthData();
+    clearAuthData(tokenKey === ADMIN_TOKEN_KEY);
     showAuthButtons(authButtonsContainer);
     bindModalAuthForms();
   });
@@ -400,6 +407,7 @@ function bindSignupFormHandler(form) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
+          full_name: nameInput.value.trim(),
           email: emailInput.value.trim(),
           password: passwordInput.value
         })
@@ -432,15 +440,22 @@ function bindSignupFormHandler(form) {
   });
 }
 
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = String(text ?? '');
+  return div.innerHTML;
+}
+
 function showUserProfile(container, user) {
-  const initials = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+  const displayName = escapeHtml(user.full_name || user.email || 'User');
+  const initials = escapeHtml((user.full_name || user.email || 'U').charAt(0).toUpperCase());
   const roleLabel = user.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User';
 
   container.innerHTML = `
     <div class="user-menu" id="mainUserMenu">
       <button type="button" class="user-menu-trigger" id="mainUserMenuTrigger" aria-label="User Menu" aria-expanded="false" aria-haspopup="true">
         <div class="user-avatar">${initials}</div>
-        <span class="user-name">${user.email || 'User'}</span>
+        <span class="user-name">${displayName}</span>
         <svg class="chevron" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
       </button>
       <div class="user-dropdown" id="mainUserDropdown" role="menu" aria-hidden="true">
@@ -448,12 +463,16 @@ function showUserProfile(container, user) {
           <div class="dropdown-user-info">
             <div class="dropdown-avatar">${initials}</div>
             <div class="dropdown-user-details">
-              <span class="dropdown-user-name">${user.email || 'User'}</span>
+              <span class="dropdown-user-name">${displayName}</span>
               <span class="dropdown-user-role">${roleLabel}</span>
             </div>
           </div>
         </div>
         <div class="dropdown-divider"></div>
+        <button type="button" class="dropdown-item" data-open-profile role="menuitem">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          <span>My Profile</span>
+        </button>
         <a href="chat.html" class="dropdown-item" role="menuitem">
           <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
           <span>Open AI Chatbot</span>
@@ -602,7 +621,8 @@ const Auth = {
     }
   },
 
-  logout() {
+  async logout() {
+    await revokeServerSessions();
     clearAllAuthData();
     showToast('You have been signed out', 'info');
     setTimeout(() => {
@@ -903,6 +923,7 @@ const SignupPage = {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            full_name: nameInput.value.trim(),
             email: emailInput.value.trim(),
             password: passwordInput.value
           })
@@ -1001,6 +1022,7 @@ window.SignupPage = SignupPage;
 window.isAuthenticatedAny = isAuthenticatedAny;
 window.getValidTokenKey = getValidTokenKey;
 window.verifyToken = verifyToken;
+window.revokeServerSessions = revokeServerSessions;
 window.getStoredUserAny = getStoredUserAny;
 window.clearAllAuthData = clearAllAuthData;
 window.getAuthHeader = getAuthHeader;

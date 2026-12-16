@@ -96,5 +96,7 @@ async def lifespan(app) -> AsyncGenerator[None, None]:
     except Exception as exc:
         logger.critical("Failed to initialize database connection on startup: %s", exc)
         raise
+    from app.services.auth import AuthService  # local import: the service layer imports from this package's siblings
+    await AuthService(db_manager.db).ensure_indexes()
     yield
     await db_manager.disconnect()

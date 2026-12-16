@@ -1857,13 +1857,14 @@ const ChatApp = {
     const dropdownName = document.getElementById('dropdownUserName');
     const dropdownRole = document.getElementById('dropdownUserRole');
 
-    const initials = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+    const shownName = user.full_name || user.email || 'User';
+    const initials = shownName.charAt(0).toUpperCase();
     const roleLabel = user.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User';
 
     if (avatar) avatar.textContent = initials;
-    if (name) name.textContent = user.email || 'User';
+    if (name) name.textContent = shownName;
     if (dropdownAvatar) dropdownAvatar.textContent = initials;
-    if (dropdownName) dropdownName.textContent = user.email || 'User';
+    if (dropdownName) dropdownName.textContent = shownName;
     if (dropdownRole) dropdownRole.textContent = roleLabel;
   },
 

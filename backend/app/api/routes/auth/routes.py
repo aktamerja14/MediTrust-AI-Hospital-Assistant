@@ -6,9 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.database.connection import get_db
-from app.schemas.auth import Token, UserCreate, UserLogin, UserResponse
+from app.schemas.auth import Message, Token, TokenPayload, UserCreate, UserLogin, UserProfileUpdate, UserResponse
 from app.services.auth import AuthService
-from app.api.dependencies import get_auth_service, get_current_active_user
+from app.api.dependencies import get_auth_service, get_current_active_user, get_token_payload
 
 logger = logging.getLogger("meditrust.api.auth")
 
@@ -108,3 +108,41 @@ async def get_current_user_profile(
     Requires valid JWT access token in Authorization header.
     """
     return current_user
+
+@router.patch(
+    "/me",
+    response_model=UserResponse,
+    summary="Update the authenticated user's own profile",
+    responses={
+        200: {"description": "Updated profile"},
+        401: {"description": "Not authenticated"},
+        422: {"description": "Validation error (unknown fields such as email or role are rejected)"},
+    },
+)
+async def update_current_user_profile(
+    update: UserProfileUpdate,
+    current_user: Annotated[UserResponse, Depends(get_current_active_user)],
+    auth_service: Annotated[AuthService, Depends(get_auth_service)],
+) -> UserResponse:
+    """Update editable profile fields (currently the display name). Always acts on the token's own user."""
+    updated = await auth_service.update_profile(current_user.id, update.full_name)
+    if not updated:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    return updated
+
+
+@router.post(
+    "/logout",
+    response_model=Message,
+    summary="End the current session (revokes the access token)",
+    responses={200: {"description": "Token revoked"}, 401: {"description": "Not authenticated"}},
+)
+async def logout(
+    payload: Annotated[TokenPayload, Depends(get_token_payload)],
+    current_user: Annotated[UserResponse, Depends(get_current_active_user)],
+    auth_service: Annotated[AuthService, Depends(get_auth_service)],
+) -> Message:
+    """Revoke the presented token so it stops working immediately, not only when it expires."""
+    await auth_service.revoke_token(payload)
+    logger.info("User logged out: %s", current_user.email)
+    return Message(message="Signed out")

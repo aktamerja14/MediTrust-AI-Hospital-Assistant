@@ -27,7 +27,7 @@ MediTrust/
 │   ├── requirements.txt, .env.example
 ├── frontend/
 │   ├── *.html                 pages (index, login, signup, chat, admin-*)
-│   ├── css/ js/               style.css (shared), home.css (homepage), page styles; main.js, home.js (GSAP/Lenis), auth.js, chat.js, admin.js
+│   ├── css/ js/               style.css (shared), home.css (homepage), page styles; main.js, home.js (GSAP/Lenis), auth.js, profile.js (profile dialog), chat.js, admin.js
 │   ├── vendor/ img/           gsap, ScrollTrigger, SplitText, lenis (committed); icons.svg sprite, favicon
 │   ├── scripts/               build-assets.mjs (refreshes vendor/ and icons.svg: npm run assets)
 │   └── dev/                   markdown rendering test page
@@ -48,6 +48,8 @@ python -m http.server 5500             # open http://localhost:5500
 ```
 
 The frontend talks to `http://127.0.0.1:8000/api/v1` (`API_BASE` in `frontend/js/auth.js`).
+
+Auth endpoints: `POST /auth/signup`, `POST /auth/login`, `GET`/`PATCH /auth/me` (own profile; only `full_name` is editable) and `POST /auth/logout` (revokes the token's `jti` until it expires). Access is always enforced by the backend; the browser's stored user is only a cache. Auth tests: `cd backend && python -m pytest tests/test_auth.py`.
 
 ## Frontend
 
